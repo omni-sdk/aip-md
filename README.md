@@ -18,10 +18,11 @@ AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平�
 
 ---
 
-
 ▶ 场景速览: [文件操作](./scenes/scene-file-crud.md) · [物联网控制](./scenes/scene-iot-control.md) · [系统指令](./scenes/scene-system-command.md) · [远程管理](./scenes/scene-remote-management.md) · [AI 工具调用](./scenes/scene-ai-tool-calling.md) · [代码运行](./scenes/scene-code-run.md) · [数据库](./scenes/scene-database.md) · [Docker](./scenes/scene-docker.md) · [Git](./scenes/scene-git.md) · [网络诊断](./scenes/scene-network.md) · [定时备份](./scenes/scene-cron-backup.md) · [系统监控](./scenes/scene-monitor.md) · [智能家居](./scenes/scene-smart-home.md) · [DevOps](./scenes/scene-devops.md) · [错误处理](./scenes/scene-error-handling.md) · [教学](./scenes/scene-teaching.md) · [更多...](./scenes/)
 
 ▶ 角色示例: [系统管理员](./roles/role-system-admin.md) · [DevOps](./roles/role-devops.md) · [数据科学家](./roles/role-data-scientist.md) · [家庭自动化](./roles/role-home-automation.md) · [物联网开发](./roles/role-iot-developer.md) · [后端开发](./roles/role-backend-dev.md) · [前端开发](./roles/role-frontend-dev.md) · [安全工程师](./roles/role-security-engineer.md) · [更多...](./roles/)
+
+---
 
 ● AIP 是怎么形成的？
 
@@ -51,6 +52,8 @@ AIP 不是凭空设计出来的，它的诞生源于一个朴素的观察和长�
 
 1. **LLM 擅长生成纯文本**：避免让 AI 处理转义字符，纯文本的生成准确率远高于 JSON
 2. **边界标识胜过括号配对**：用显式的 sentry 哨兵标记多行内容边界，远比括号嵌套更可靠
+3. **单行优于多行**：单行指令格式简单，LLM 一次生成成功率极高
+4. **事务追踪不可或缺**：每条指令需要唯一 ID，用于异步回调、错误追踪和断点重试
 
 **与国家标准的契合**
 
@@ -58,12 +61,7 @@ AIP 不是凭空设计出来的，它的诞生源于一个朴素的观察和长�
 
 作为一项开源社区驱动的协议，AIP 可以作为 GB/Z 185-2026 在工具调用与自动化操作层面的一种**轻量级、纯文本化的社区实现参考**，为开发者提供从理论到实践的快速落地路径。
 
-3. **单行优于多行**：单行指令格式简单，LLM 一次生成成功率极高
-4. **事务追踪不可或缺**：每条指令需要唯一 ID，用于异步回调、错误追踪和断点重试
-
 经过数十个版本的迭代打磨，AIP 最终形成了现在的形态：**纯文本、单行优先、sentry 哨兵边界、id 事务追踪**。它不是凭空想象，而是从真实痛点出发，吸收多种技术精华，专为 LLM 生成而生的操作指令协议。
-
-▶ 常见问题: [AIP 是什么？](./questions/question-what-is-atp.md) · [为什么不用 JSON？](./questions/question-why-not-json.md) · [如何开始使用？](./questions/question-how-to-use.md) · [如何跨平台？](./questions/question-cross-platform.md) · [如何保证安全？](./questions/question-security.md) · [与其他方案对比](./questions/question-vs-other.md) · [如何扩展？](./questions/question-extend.md) · [实际用途？](./questions/question-practical.md) · [更多...](./questions/)
 
 ---
 
@@ -71,75 +69,23 @@ AIP 不是凭空设计出来的，它的诞生源于一个朴素的观察和长�
 
 AIP (Agent Interaction Protocol) 是一套操作指令协议，旨在为 AI、人和设备提供一套统一的操作语法。它定义了一套简洁的指令格式，让不同端之间可以通过相同的方式与操作系统交互。
 
-**AIP 适合哪些场景？**
+**AIP 适合哪些典型场景？**
 
 ```
 场景: AI 操作个人电脑
 说明: AI 通过生成 AIP 指令来创建文件、执行命令，替代模糊的自然语言描述
 示例: make#c1:./photos/  →  精确创建目录
 
-场景: 个人日常重复任务
-说明: 将一系列操作写成 AIP 指令文件，可重复执行
-示例: run#r1:./daily_backup.cmd  →  一条命令完成批量操作
-
-场景: 开发者项目初始化
-说明: 用 AIP 指令文件定义项目脚手架，替代手动创建目录和文件
-示例: 一条指令文件即可创建完整的目录结构和初始文件
-
-场景: 跨平台操作
-说明: AIP 的指令格式是统一的，底层根据平台自动选择 Linux PTY 或 Windows BAT 执行
-注意: 指令格式统一，但执行的命令语法需根据平台编写
-
-场景: IoT 设备控制
-说明: 设备端实现 AIP 引擎后，可通过统一指令格式控制
+场景: IoT 与工业设备控制
+说明: 设备端实现 AIP 引擎后，可通过统一指令格式控制，替代私有 PLC 协议
 示例: light#t1:ON  →  开灯
-
-场景: 工业机械控制
-说明: 在串口或以太网之上使用 AIP 指令层，替代私有 PLC 协议
-示例: conveyor#c1:START speed:50
-
-场景: AI 工具调用
-说明: 为大模型提供统一的指令生成格式，替代各家自定义的工具调用方案
-示例: execute#t1:echo hi  →  纯文本，无需 JSON 转义
 
 场景: 远程设备管理
 说明: 通过 AIP 的 SSH/FTP 指令管理远程服务器
 示例: ssh#s1:192.168.0.100 + execute#t1:systemctl restart nginx
 ```
 
----
-
-● AI 层面的对比
-
-AIP 的纯文本设计对 AI 生成更友好，与 JSON 格式有本质区别。
-
-| 维度 | AIP | JSON Function Calling |
-|----------|-----|----------------------|
-| **AI 生成方式** | 直接文本输出，无需转义 | 需要 JSON 转义（引号、换行、反斜杠） |
-| **转义处理** | 不需要（纯文本 + sentry 哨兵） | 需要处理嵌套引号和特殊字符 |
-| **Token 消耗** | 较少: `execute#t1:echo hi` (24 字符) | 较多: `{"name":"run_cmd","arguments":{"cmd":"echo hi"}}` (96 字符) |
-| **三方校验** | 内置 id + sentry 边界 | 需要外部 schema 验证 |
-| **解析容错** | Hash 哨兵防止边界错乱 | 一个未转义字符破坏整个 JSON |
-| **可读性** | 人类可直接读写 | 需要理解 JSON 结构 |
-| **多行支持** | 原生 sentry 哨兵模式 | 需要 `\n` 转义或数组字符串 |
-
-**Token 消耗对比示例:**
-
-```
-# AIP (24 字符)
-execute#t1:echo hi
-
-# JSON Function Calling (96 字符)
-{"tool":"execute","id":"t1","parameters":{"command":"echo hi"}}
-```
-
-**三方校验:**
-
-```
-第一方 — AI 生成:       execute#t1:echo hi
-第二方 — AIP 引擎:      验证语法 + id 唯一性 + sentry 边界
-第三方 — OS/设备:        执行并返回 code:0 或错误信息
-```
+更多场景见上方"场景速览"或 [scenes/](./scenes/) 目录。
 
 ---
 
@@ -218,15 +164,19 @@ LLM 根据 code 与 text 判断下一步：
 
 ● 与市面上各种方案的对比
 
+AIP 的纯文本设计对 AI 生成更友好。下表从语法、跨平台、多行、事务追踪、权限隔离、AI 友好、扩展性七个维度，横向对比 AIP 与常见方案。
+
 | 方案 | 语法 | 跨平台 | 多行 | 事务追踪 | 权限隔离 | AI 友好 | 扩展性 |
 |------|------|:------:|:----:|:--------:|:--------:|:-------:|:------:|
-| **AIP** | `execute#t1:echo hi` | ✅ | ✅ 哨兵 | ✅ id | ✅ workspace | ✅ 纯文本 | ✅ 热插拔 |
-| Function Calling | JSON 嵌套调用 | ❌ | ❌ | ❌ | ❌ | ❌ JSON 转义 | ❌ |
+| **AIP** | `execute#t1:echo hi` | ✅ | ✅ 哨兵 | ✅ id | ✅ workspace | ✅ 纯文本，无需转义 | ✅ 热插拔 |
+| Function Calling | JSON 嵌套调用 | ❌ | ❌ | ❌ | ❌ | ❌ 需 JSON 转义 | ❌ |
 | Shell 脚本 | bash / bat 语法 | ❌ | ✅ | ❌ | ❌ | ❌ 语法复杂 | ❌ |
 | Ansible | YAML playbook | ✅ | ✅ | ❌ | ❌ | ❌ YAML 繁琐 | ✅ |
-| MCP | JSON-RPC | ❌ | ❌ | ✅ | ❌ | ❌ JSON 转义 | ✅ |
+| MCP | JSON-RPC | ❌ | ❌ | ✅ | ❌ | ❌ 需 JSON 转义 | ✅ |
 | REST API | HTTP + JSON | ❌ | ❌ | ❌ | ❌ | ❌ 需独立定义 | ❌ |
 | gRPC | Protobuf | ❌ | ❌ | ❌ | ❌ | ❌ 编译依赖 | ❌ |
+
+以最常用的 `echo hi` 为例，AIP 写作 `execute#t1:echo hi`（24 字符），JSON Function Calling 则需 `{"tool":"execute","id":"t1","parameters":{"command":"echo hi"}}`（96 字符）。AIP 无需转义、无嵌套括号，token 消耗更少，边界由 id + sentry 双重保障。
 
 ---
 
@@ -365,6 +315,10 @@ fetch#f2:https://api.example.com/data
 method:post
 payload:{"name":"test"}
 ```
+
+---
+
+▶ 常见问题: [AIP 是什么？](./questions/question-what-is-atp.md) · [为什么不用 JSON？](./questions/question-why-not-json.md) · [如何开始使用？](./questions/question-how-to-use.md) · [如何跨平台？](./questions/question-cross-platform.md) · [如何保证安全？](./questions/question-security.md) · [与其他方案对比](./questions/question-vs-other.md) · [如何扩展？](./questions/question-extend.md) · [实际用途？](./questions/question-practical.md) · [更多...](./questions/)
 
 ---
 
