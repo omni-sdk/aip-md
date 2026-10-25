@@ -292,7 +292,8 @@ AIP ecosystem includes independently maintained Go tools for extended capabiliti
 | Item | Info |
 |------|------|
 | Author | Shi XIngyue |
-| GitHub | [@sinmofun](https://github.com/sinmofun) |
+| Gitee | [omni-kit](https://gitee.com/omni-kit) |
+| GitCode | [joe_sen](https://gitcode.com/joe_sen) |
 | Email | joe_sen@yeah.net |
 | License | MIT License |
 
