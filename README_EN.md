@@ -212,7 +212,7 @@ to ensure instruction integrity.
 | say | Message display (output content to user) |
 | config | View/modify runtime configuration |
 | workspace | View/modify workspace path |
-| desktop_pet | Desktop pet control (requires local pet.exe) |
+
 | help | Get help document |
 | version | Get AIP version |
 

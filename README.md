@@ -260,7 +260,7 @@ sentry 值作为哨兵内容边界标识，长度 6~32 位，由随机字母、�
 | say | 消息展示（向用户输出内容） |
 | config | 查看/修改运行时配置 |
 | workspace | 查看/修改工作区路径 |
-| desktop_pet | 桌面精灵控制（依赖本地 pet.exe） |
+
 | help | 获取帮助文档 |
 | version | 获取 AIP 版本 |
 
