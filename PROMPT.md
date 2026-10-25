@@ -856,17 +856,6 @@ workspace#id:path
 workspace#w1:
 workspace#w1:./new_workspace
 
-## 桌面精灵控制
-desktop_pet
-### 参数说明
-主参数:动作名[wave|blink|reset]，可选
-j.<部位>.<动作>:可选，关节参数，如 j.head.rotate、j.head.tilt、j.larm.rotate、j.lfore.rotate、j.rarm.rotate、j.rfore.rotate
-说明：主参数与关节参数二选一；依赖本地 pet.exe 运行在 127.0.0.1:9001，未启动返回 code 42
-### 示例
-desktop_pet#dp1:wave
-desktop_pet#dp2:
-j.head.rotate:30
-j.head.tilt:-15
 
 ## 指令自省
 command#id?
