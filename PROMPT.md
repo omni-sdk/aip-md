@@ -649,8 +649,8 @@ file:./script.sh
 ## 系统电源
 power
 ### 参数说明
-action:主操作[lock|sleep|shutdown|reboot|cancel]
-delay:可选，延时执行；单位y年、M月、d日、h时、m分、s秒、S毫秒
+action:主操作[lock|sleep|hibernate|shutdown|reboot|cancel]
+delay:可选，延时执行；单位 ns/us/ms/s/m/h，如 5m、1h30m
 
 ### 格式说明
 power#id:lock
@@ -665,39 +665,39 @@ power#rt8s5a:shutdown
 delay:1m5s
 
 ## 知识库
-knowledge
+doc
 ### 参数说明
 page,size,upsert,describe,content,delete,rename,to,read,range
 ### 格式说明
-knowledge#id:
+doc#id:
 page:N
 size:M
-knowledge#id:keyword
+doc#id:keyword
 page:N
 size:M
-knowledge#id:
+doc#id:
 upsert:category/path/file.md
 [describe:doc_desc]
 [content@sentry:
 doc_content
 sentry]
-knowledge#id:
+doc#id:
 delete:category/path/file.md
-knowledge#id:
+doc#id:
 read:category/path/file.md
 [range:start,end]
 
 ### 示例
-knowledge#rt8s5a:
+doc#rt8s5a:
 page:1
-knowledge#rt8s5a:需要检索的关键词或内容
-knowledge#rt8s5a:
+doc#rt8s5a:需要检索的关键词或内容
+doc#rt8s5a:
 upsert:./golang/main.md
 describe:单行文档内容描述
 content@00pis3:
 具体文档内容
 00pis3
-knowledge#rt8s5a:
+doc#rt8s5a:
 read:./test.md
 
 ## 任务管理
@@ -722,7 +722,7 @@ task#id:task_id
 childId:sub_progress_id
 status:state_enum
 task#id:task_id
-destroy:
+destroy:可选，取值 progress 销毁子进度 / task 销毁整个任务
 
 ### 示例
 task#rt8s5a:
@@ -742,7 +742,6 @@ when
 if:必选，单行条件表达式；支持`== != || && ! > < >= <=`，可引用`[id.code]`、`[id.text]`、`[id.data]`
 then:必选，条件成立执行子指令集合，单行或多行sentry模式
 else:可选，条件不成立执行子指令集合
-timeout:可选，整体执行超时，默认30s
 
 ### 格式说明
 when#id:sub_command
@@ -753,11 +752,10 @@ sentry
 [else@sentry:
 sub_else_command
 sentry]
-[timeout:duration]
 
 ### 示例
 when#rt8s5a:make#c8gh7s:./temp/
-if:[c8gh7s.code]==0
+if:[c8gh7s.code]==20
 then@99s8a5:
 stat#kers6p:./temp/
 99s8a5
@@ -805,12 +803,11 @@ run
 ### 参数说明
 path:主参数，指令文件路径；单行直接填写，多文件使用@sentry哨兵包裹
 shared:可选，true开启共享作用域，false隔离作用域；默认false
-timeout:可选，脚本整体超时，默认120s
+
 
 ### 格式说明
 run#id:file_path
 [shared:true]
-[timeout:duration]
 run#id@sentry:
 file_path1
 file_path2
@@ -822,7 +819,64 @@ run#rt8s5a@s87a41:
 ./make_ftpser.cmd
 ./make_sshser.cmd
 s87a41
-timeout:120s
+
+## 消息展示
+say
+### 参数说明
+主参数:需要向用户展示的内容，允许为空
+### 格式说明
+say#id:content
+say#id@sentry:
+multi_line
+sentry
+### 示例
+say#s1:我先看下目录
+
+## 查看/修改配置
+config
+### 参数说明
+主参数:YAML 格式配置内容（多行哨兵）；留空则查看当前全部配置
+### 格式说明
+config#id:
+config#id@sentry:
+mode: multi
+on_error: continue
+sentry
+### 示例
+config#c1:
+
+## 查看/修改工作区
+workspace
+### 参数说明
+主参数:新的工作区路径；留空则查看当前工作区
+### 格式说明
+workspace#id:
+workspace#id:path
+### 示例
+workspace#w1:
+workspace#w1:./new_workspace
+
+## 桌面精灵控制
+desktop_pet
+### 参数说明
+主参数:动作名[wave|blink|reset]，可选
+j.<部位>.<动作>:可选，关节参数，如 j.head.rotate、j.head.tilt、j.larm.rotate、j.lfore.rotate、j.rarm.rotate、j.rfore.rotate
+说明：主参数与关节参数二选一；依赖本地 pet.exe 运行在 127.0.0.1:9001，未启动返回 code 42
+### 示例
+desktop_pet#dp1:wave
+desktop_pet#dp2:
+j.head.rotate:30
+j.head.tilt:-15
+
+## 指令自省
+command#id?
+### 说明
+任一指令名后加 ? 即可查询该指令的内置使用说明，参数为指令名，id 为事务号
+### 示例
+make#q1?
+fetch#q2?
+### 返回
+成功返回说明文本；未提供说明返回降级提示；指令不存在返回 code 41
 
 ## 帮助文档
 help

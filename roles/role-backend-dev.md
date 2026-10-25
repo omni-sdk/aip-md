@@ -9,7 +9,7 @@
 
 ```atp
 terminal#t1:go run ./cmd/server.go
-workdir:./project
+at:./project
 async:true
 ```
 
@@ -21,11 +21,11 @@ async:true
 
 ```atp
 terminal#t2:mariadb -u root -p123456 my_app < ./migrations/001_init.sql
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"migration completed"}
+{"id":"t2","code":"20","text":"success","data":"migration completed"}
 ```
 
 ### 查看 API 日志
@@ -35,7 +35,7 @@ terminal#t3:tail -50 /var/log/app.log | grep "GET\|POST\|ERROR"
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"GET /api/users 200\nPOST /api/login 200\nERROR: database timeout"}
+{"id":"t3","code":"20","text":"success","data":"GET /api/users 200\nPOST /api/login 200\nERROR: database timeout"}
 ```
 
 ### 清理缓存
@@ -45,16 +45,16 @@ terminal#t4:redis-cli FLUSHDB
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"OK"}
+{"id":"t4","code":"20","text":"success","data":"OK"}
 ```
 
 ### 代码格式检查
 
 ```atp
 terminal#t5:gofmt -l .
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t5","code":0,"text":"success","data":"main.go\ncommands/terminal.go"}
+{"id":"t5","code":"20","text":"success","data":"main.go\ncommands/terminal.go"}
 ```

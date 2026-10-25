@@ -9,7 +9,7 @@ terminal#t1:ls -la /home
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"total 12\ndrwxr-xr-x 3 root root 4096 Jan 1 2026 .\ndrwxr-xr-x 1 sa sa 4096 Jul 27 2026 sa"}
+{"id":"t1","code":"20","text":"success","data":"total 12\ndrwxr-xr-x 3 root root 4096 Jan 1 2026 .\ndrwxr-xr-x 1 sa sa 4096 Jul 27 2026 sa"}
 ```
 
 ---
@@ -17,7 +17,7 @@ terminal#t1:ls -la /home
 ## 学习文件操作
 
 ```atp
-create#c1:./learning/basics.txt
+make#c1:./learning/basics.txt
 text@t1:
 Linux is an open-source operating system.
 It was created by Linus Torvalds in 1991.
@@ -25,7 +25,7 @@ t1
 ```
 
 ```json
-{"id":"c1","code":0,"text":"success","data":"./learning/basics.txt"}
+{"id":"c1","code":"20","text":"success","data":"./learning/basics.txt"}
 ```
 
 ---
@@ -41,9 +41,9 @@ terminal#t4:git -C learning-project add -A && git -C learning-project commit -m 
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"Initialized empty Git repository"}
-{"id":"t3","code":0,"text":"success","data":"README.md created"}
-{"id":"t4","code":0,"text":"success","data":"[master 7e4bb26] init"}
+{"id":"t2","code":"20","text":"success","data":"Initialized empty Git repository"}
+{"id":"t3","code":"20","text":"success","data":"README.md created"}
+{"id":"t4","code":"20","text":"success","data":"[master 7e4bb26] init"}
 ```
 
 ---
@@ -55,8 +55,8 @@ terminal#t4:git -C learning-project add -A && git -C learning-project commit -m 
 AI 生成 AIP 指令：
 
 ```atp
-create#c2:./python_project/
-create#c3:./python_project/main.py
+make#c2:./python_project/
+make#c3:./python_project/main.py
 text@t2:
 def main():
     print("Hello, World!")
@@ -64,7 +64,7 @@ def main():
 if __name__ == "__main__":
     main()
 t2
-create#c4:./python_project/README.md
+make#c4:./python_project/README.md
 text@t3:
 # Python Project
 A simple project created with AIP.
@@ -72,7 +72,7 @@ t3
 ```
 
 ```json
-{"id":"c2","code":0,"text":"success","data":"./python_project/"}
-{"id":"c3","code":0,"text":"success","data":"./python_project/main.py"}
-{"id":"c4","code":0,"text":"success","data":"./python_project/README.md"}
+{"id":"c2","code":"20","text":"success","data":"./python_project/"}
+{"id":"c3","code":"20","text":"success","data":"./python_project/main.py"}
+{"id":"c4","code":"20","text":"success","data":"./python_project/README.md"}
 ```

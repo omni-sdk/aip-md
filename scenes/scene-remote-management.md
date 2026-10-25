@@ -10,7 +10,7 @@ pass:password123
 ```
 
 ```json
-{"id":"s1","code":0,"text":"success","data":"session_id: abc123def456"}
+{"id":"s1","code":"20","text":"success","data":"session_id: abc123def456"}
 ```
 
 ---
@@ -23,7 +23,7 @@ cmd:systemctl restart nginx
 ```
 
 ```json
-{"id":"s1_exec","code":0,"text":"success","data":"nginx restarted successfully"}
+{"id":"s1_exec","code":"20","text":"success","data":"nginx restarted successfully"}
 ```
 
 ---
@@ -36,7 +36,7 @@ cmd:df -h
 ```
 
 ```json
-{"id":"s1_disk","code":0,"text":"success","data":"/dev/sda1  100G  45G  55G  45% /"}
+{"id":"s1_disk","code":"20","text":"success","data":"/dev/sda1  100G  45G  55G  45% /"}
 ```
 
 ---
@@ -51,7 +51,7 @@ pass:ftppass123
 ```
 
 ```json
-{"id":"f1","code":0,"text":"success","data":"session_id: ftp789ghi012"}
+{"id":"f1","code":"20","text":"success","data":"session_id: ftp789ghi012"}
 ```
 
 ---
@@ -64,7 +64,7 @@ retr:/remote/file.txt
 ```
 
 ```json
-{"id":"f1_dl","code":0,"text":"success","data":"file.txt downloaded"}
+{"id":"f1_dl","code":"20","text":"success","data":"file.txt downloaded"}
 ```
 
 ---
@@ -77,5 +77,5 @@ stor:./local_file.txt
 ```
 
 ```json
-{"id":"f1_ul","code":0,"text":"success","data":"local_file.txt uploaded"}
+{"id":"f1_ul","code":"20","text":"success","data":"local_file.txt uploaded"}
 ```

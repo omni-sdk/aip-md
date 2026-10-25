@@ -4,11 +4,11 @@
 
 ```atp
 terminal#t1:git status --short
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"M  README.md\nA  new_feature.go"}
+{"id":"t1","code":"20","text":"success","data":"M  README.md\nA  new_feature.go"}
 ```
 
 ---
@@ -17,11 +17,11 @@ workdir:./project
 
 ```atp
 terminal#t2:git add -A && git commit -m "feat: add new feature" --quiet && git push origin main
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"pushed to origin/main"}
+{"id":"t2","code":"20","text":"success","data":"pushed to origin/main"}
 ```
 
 ---
@@ -30,11 +30,11 @@ workdir:./project
 
 ```atp
 terminal#t3:git checkout -b feature/new-module
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"switched to branch feature/new-module"}
+{"id":"t3","code":"20","text":"success","data":"switched to branch feature/new-module"}
 ```
 
 ---
@@ -43,11 +43,11 @@ workdir:./project
 
 ```atp
 terminal#t4:git log --oneline -5
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"4af05f3 docs: add scenes\nd7a031e docs: update author\nc956978 docs: add file CRUD examples"}
+{"id":"t4","code":"20","text":"success","data":"4af05f3 docs: add scenes\nd7a031e docs: update author\nc956978 docs: add file CRUD examples"}
 ```
 
 ---
@@ -59,5 +59,5 @@ terminal#t5:git clone https://github.com/sinmofun/atp.git
 ```
 
 ```json
-{"id":"t5","code":0,"text":"success","data":"repository cloned"}
+{"id":"t5","code":"20","text":"success","data":"repository cloned"}
 ```

@@ -7,7 +7,7 @@ terminal#t1:echo "0 3 * * * /usr/bin/backup.sh" | crontab -
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"cron job set"}
+{"id":"t1","code":"20","text":"success","data":"cron job set"}
 ```
 
 ---
@@ -15,7 +15,7 @@ terminal#t1:echo "0 3 * * * /usr/bin/backup.sh" | crontab -
 ## 创建备份脚本
 
 ```atp
-create#c1:./backup.sh
+make#c1:./backup.sh
 text@t1:
 #!/bin/bash
 DATE=$(date +%Y%m%d)
@@ -24,7 +24,7 @@ t1
 ```
 
 ```json
-{"id":"c1","code":0,"text":"success","data":"./backup.sh"}
+{"id":"c1","code":"20","text":"success","data":"./backup.sh"}
 ```
 
 ---
@@ -33,11 +33,11 @@ t1
 
 ```atp
 terminal#t2:bash ./backup.sh
-workdir:./
+at:./
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"backup completed: project_20260727.tar.gz"}
+{"id":"t2","code":"20","text":"success","data":"backup completed: project_20260727.tar.gz"}
 ```
 
 ---
@@ -49,7 +49,7 @@ terminal#t3:find ./backup -name "*.tar.gz" -mtime +30 -delete
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"old backups cleaned"}
+{"id":"t3","code":"20","text":"success","data":"old backups cleaned"}
 ```
 
 ---
@@ -61,5 +61,5 @@ terminal#t4:crontab -l
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"0 3 * * * /usr/bin/backup.sh"}
+{"id":"t4","code":"20","text":"success","data":"0 3 * * * /usr/bin/backup.sh"}
 ```

@@ -8,7 +8,7 @@ file:./scripts/deploy.sh
 ```
 
 ```json
-{"id":"c1","code":0,"text":"success","data":"./scripts/deploy.sh"}
+{"id":"c1","code":"20","text":"success","data":"./scripts/deploy.sh"}
 ```
 
 ---
@@ -23,7 +23,7 @@ file:./web/index.html
 ```
 
 ```json
-{"id":"o1","code":0,"text":"success","data":"./web/index.html"}
+{"id":"o1","code":"20","text":"success","data":"./web/index.html"}
 ```
 
 ---
@@ -41,7 +41,7 @@ f1
 ```
 
 ```json
-{"id":"c2","code":0,"text":"success","data":"3 directories updated"}
+{"id":"c2","code":"20","text":"success","data":"3 directories updated"}
 ```
 
 ---
@@ -53,5 +53,5 @@ terminal#t1:ls -la ./scripts/deploy.sh
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"-rwxr-xr-x 1 sa sa 1024 Jul 27 12:00 deploy.sh"}
+{"id":"t1","code":"20","text":"success","data":"-rwxr-xr-x 1 sa sa 1024 Jul 27 12:00 deploy.sh"}
 ```

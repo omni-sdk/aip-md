@@ -4,12 +4,12 @@
 
 ```atp
 terminal#t1:ffmpeg -i input.avi -c:v libx264 -c:a aac output.mp4
-workdir:./videos
+at:./videos
 timeout:300s
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"conversion completed"}
+{"id":"t1","code":"20","text":"success","data":"conversion completed"}
 ```
 
 ---
@@ -18,12 +18,12 @@ timeout:300s
 
 ```atp
 terminal#t2:ffmpeg -i video.mp4 -vn -acodec mp3 audio.mp3
-workdir:./videos
+at:./videos
 timeout:120s
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"audio extracted"}
+{"id":"t2","code":"20","text":"success","data":"audio extracted"}
 ```
 
 ---
@@ -32,12 +32,12 @@ timeout:120s
 
 ```atp
 terminal#t3:for f in *.png; do convert "$f" -quality 80 "compressed_$f"; done
-workdir:./images
+at:./images
 timeout:120s
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"12 images compressed"}
+{"id":"t3","code":"20","text":"success","data":"12 images compressed"}
 ```
 
 ---
@@ -46,9 +46,9 @@ timeout:120s
 
 ```atp
 terminal#t4:ffmpeg -i video.mp4 -ss 00:00:05 -vframes 1 thumb.jpg
-workdir:./videos
+at:./videos
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"thumbnail captured"}
+{"id":"t4","code":"20","text":"success","data":"thumbnail captured"}
 ```

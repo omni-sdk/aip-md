@@ -9,12 +9,12 @@
 
 ```atp
 terminal#t1:python3 analysis.py --input data.csv --output result.json
-workdir:./project
+at:./project
 timeout:300s
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"analysis completed, result saved to result.json"}
+{"id":"t1","code":"20","text":"success","data":"analysis completed, result saved to result.json"}
 ```
 
 ### 安装依赖
@@ -25,30 +25,30 @@ timeout:120s
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"4 packages installed"}
+{"id":"t2","code":"20","text":"success","data":"4 packages installed"}
 ```
 
 ### 数据处理
 
 ```atp
 terminal#t3:python3 -c "import pandas as pd; df = pd.read_csv('data.csv'); print(df.describe())"
-workdir:./data
+at:./data
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"count  1000.0\nmean   45.6\nstd    12.3"}
+{"id":"t3","code":"20","text":"success","data":"count  1000.0\nmean   45.6\nstd    12.3"}
 ```
 
 ### 训练模型
 
 ```atp
 terminal#t4:python3 train.py --epochs 50 --batch-size 32 --output model.pkl
-workdir:./project
+at:./project
 timeout:600s
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"model trained, accuracy: 94.2%"}
+{"id":"t4","code":"20","text":"success","data":"model trained, accuracy: 94.2%"}
 ```
 
 ### 下载数据集
@@ -59,5 +59,5 @@ save:./data/dataset.zip
 ```
 
 ```json
-{"id":"f1","code":0,"text":"success","data":"./data/dataset.zip"}
+{"id":"f1","code":"20","text":"success","data":"./data/dataset.zip"}
 ```

@@ -13,7 +13,7 @@ speed:80
 ```
 
 ```json
-{"id":"c1","code":0,"text":"success","data":"conveyor started at speed 80"}
+{"id":"c1","code":"20","text":"success","data":"conveyor started at speed 80"}
 ```
 
 ### 机械臂操作
@@ -29,9 +29,9 @@ robot#r3:GRAB
 ```
 
 ```json
-{"id":"r1","code":0,"text":"success","data":"x axis moved to 200"}
-{"id":"r2","code":0,"text":"success","data":"y axis moved to 150"}
-{"id":"r3","code":0,"text":"success","data":"object grabbed"}
+{"id":"r1","code":"20","text":"success","data":"x axis moved to 200"}
+{"id":"r2","code":"20","text":"success","data":"y axis moved to 150"}
+{"id":"r3","code":"20","text":"success","data":"object grabbed"}
 ```
 
 ### 读取温度传感器
@@ -42,7 +42,7 @@ name:boiler_room
 ```
 
 ```json
-{"id":"s1","code":0,"text":"success","data":"42.8°C"}
+{"id":"s1","code":"20","text":"success","data":"42.8°C"}
 ```
 
 ### 读取湿度传感器
@@ -53,7 +53,7 @@ name:greenhouse
 ```
 
 ```json
-{"id":"s2","code":0,"text":"success","data":"78%"}
+{"id":"s2","code":"20","text":"success","data":"78%"}
 ```
 
 ### 控制灌溉系统
@@ -65,7 +65,7 @@ duration:600
 ```
 
 ```json
-{"id":"i1","code":0,"text":"success","data":"zone 3 irrigation started for 600 seconds"}
+{"id":"i1","code":"20","text":"success","data":"zone 3 irrigation started for 600 seconds"}
 ```
 
 ### 读取所有传感器
@@ -76,5 +76,5 @@ name:factory_floor
 ```
 
 ```json
-{"id":"s3","code":0,"text":"success","data":"temperature: 35.2°C, humidity: 55%, pressure: 1013hPa"}
+{"id":"s3","code":"20","text":"success","data":"temperature: 35.2°C, humidity: 55%, pressure: 1013hPa"}
 ```

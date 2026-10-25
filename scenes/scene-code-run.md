@@ -4,11 +4,11 @@
 
 ```atp
 terminal#t1:go build -o app.exe ./cmd/main.go
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"build completed"}
+{"id":"t1","code":"20","text":"success","data":"build completed"}
 ```
 
 ---
@@ -17,11 +17,11 @@ workdir:./project
 
 ```atp
 terminal#t2:python3 main.py
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"Hello from Python"}
+{"id":"t2","code":"20","text":"success","data":"Hello from Python"}
 ```
 
 ---
@@ -30,11 +30,11 @@ workdir:./project
 
 ```atp
 terminal#t3:pip install -r requirements.txt
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"Successfully installed requests, flask"}
+{"id":"t3","code":"20","text":"success","data":"Successfully installed requests, flask"}
 ```
 
 ---
@@ -43,12 +43,12 @@ workdir:./project
 
 ```atp
 terminal#t4:go test ./...
-workdir:./project
+at:./project
 timeout:60s
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"ok  atp/commands  0.234s\nok  atp/engine   0.156s"}
+{"id":"t4","code":"20","text":"success","data":"ok  atp/commands  0.234s\nok  atp/engine   0.156s"}
 ```
 
 ---
@@ -57,9 +57,9 @@ timeout:60s
 
 ```atp
 terminal#t5:gofmt -w .
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t5","code":0,"text":"success","data":"formatted"}
+{"id":"t5","code":"20","text":"success","data":"formatted"}
 ```
