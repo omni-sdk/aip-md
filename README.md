@@ -338,7 +338,8 @@ payload:{"name":"test"}
 | 项目 | 信息 |
 |------|------|
 | 作者 | Shi XIngyue |
-| GitHub | [@sinmofun](https://github.com/sinmofun) |
+| Gitee | [omni-kit](https://gitee.com/omni-kit) |
+| GitCode | [joe_sen](https://gitcode.com/joe_sen) |
 | 邮箱 | joe_sen@yeah.net |
 | 许可证 | MIT License |
 
