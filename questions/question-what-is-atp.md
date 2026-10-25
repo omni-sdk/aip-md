@@ -19,5 +19,5 @@ terminal#t1:echo hi
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"hi"}
+{"id":"t1","code":"20","text":"success","data":"hi"}
 ```

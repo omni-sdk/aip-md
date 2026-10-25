@@ -14,7 +14,7 @@ AIP is designed for AI Agent development, LLM tool calling, AI workflow orchestr
 
 Prompt Guide: Copy the content of [PROMPT.md](./PROMPT.md) into your LLM's system prompt, and the AI will learn to generate AIP instructions.
 
-Verified by 2131 test cases, see [TEST_REPORT.md](./TEST_REPORT.md).
+Test baseline follows the AIP engine repository TEST_REPORT.md (current v1.4.1 report: 1538 cases, 1461 passed, 17 failed, 98.9% pass rate). Summary synced in [TEST_REPORT.md](./TEST_REPORT.md).
 
 ---
 
@@ -55,7 +55,7 @@ Example: execute#t1:echo hi  →  plain text, no JSON escaping needed
 
 Scenario: Remote device management
 Note: Manage remote servers via AIP's SSH/FTP instructions
-Example: ssh#s1:192.168.0.100 + execute#t1:systemctl restart nginx
+Example: ssh#s1: (host:192.168.0.100 user:admin) then ssh#s1:session_id (cmd:systemctl restart nginx)
 ```
 
 ---
@@ -178,7 +178,7 @@ to ensure instruction integrity.
 |------|------|
 | make | Create file or directory, with optional content |
 | write | Overwrite file content, supports line range |
-| delete | Delete file or directory (recycled to .trash) |
+| delete | Delete file or directory (recycled to .trash when trash_limit>0, permanent when 0) |
 | read | Read file content, supports line/char ranges |
 | list | List directory contents |
 | tree | Show directory tree |
@@ -203,14 +203,20 @@ to ensure instruction integrity.
 | daemon | Background process management |
 | chmod | Set file permissions |
 | chown | Set file ownership |
-| power | System power (lock, sleep, shutdown, reboot) |
-| knowledge | Knowledge base management |
+| power | System power (lock, sleep, hibernate, shutdown, reboot, cancel) |
+| doc | Knowledge base management |
 | task | Task management |
 | when | Conditional trigger execution |
 | fetch | Access network APIs, web pages, download files |
 | run | Run AIP instruction file |
+| say | Message display (output content to user) |
+| config | View/modify runtime configuration |
+| workspace | View/modify workspace path |
+| desktop_pet | Desktop pet control (requires local pet.exe) |
 | help | Get help document |
 | version | Get AIP version |
+
+> Any command supports `command#id?` to query its built-in usage, e.g. `make#q1?`, `fetch#q2?`. Returns the command's parameter description and examples; commands without built-in meta return a fallback hint, unknown commands return 41.
 
 ---
 

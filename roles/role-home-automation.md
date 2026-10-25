@@ -18,9 +18,9 @@ value:24
 ```
 
 ```json
-{"id":"l1","code":0,"text":"success","data":"living_room light on"}
-{"id":"l2","code":0,"text":"success","data":"entrance light on"}
-{"id":"a1","code":0,"text":"success","data":"living_room AC set to 24°C"}
+{"id":"l1","code":"20","text":"success","data":"living_room light on"}
+{"id":"l2","code":"20","text":"success","data":"entrance light on"}
+{"id":"a1","code":"20","text":"success","data":"living_room AC set to 24°C"}
 ```
 
 ### 离家模式
@@ -33,9 +33,9 @@ name:gate
 ```
 
 ```json
-{"id":"l3","code":0,"text":"success","data":"all lights off"}
-{"id":"a2","code":0,"text":"success","data":"all AC off"}
-{"id":"d1","code":0,"text":"success","data":"gate locked"}
+{"id":"l3","code":"20","text":"success","data":"all lights off"}
+{"id":"a2","code":"20","text":"success","data":"all AC off"}
+{"id":"d1","code":"20","text":"success","data":"gate locked"}
 ```
 
 ### 睡前模式
@@ -51,9 +51,9 @@ name:all
 ```
 
 ```json
-{"id":"l4","code":0,"text":"success","data":"living_room light off"}
-{"id":"l5","code":0,"text":"success","data":"bedroom light on at 30%"}
-{"id":"d2","code":0,"text":"success","data":"all doors locked"}
+{"id":"l4","code":"20","text":"success","data":"living_room light off"}
+{"id":"l5","code":"20","text":"success","data":"bedroom light on at 30%"}
+{"id":"d2","code":"20","text":"success","data":"all doors locked"}
 ```
 
 ### 查询室内温度
@@ -64,5 +64,5 @@ name:living_room
 ```
 
 ```json
-{"id":"s1","code":0,"text":"success","data":"26.5°C"}
+{"id":"s1","code":"20","text":"success","data":"26.5°C"}
 ```

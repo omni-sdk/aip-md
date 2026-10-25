@@ -9,19 +9,19 @@
 
 ```atp
 terminal#t1:npm install
-workdir:./project
+at:./project
 timeout:120s
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"added 312 packages"}
+{"id":"t1","code":"20","text":"success","data":"added 312 packages"}
 ```
 
 ### 启动开发服务器
 
 ```atp
 terminal#t2:npm run dev
-workdir:./project
+at:./project
 async:true
 ```
 
@@ -33,24 +33,24 @@ async:true
 
 ```atp
 terminal#t3:npm run build
-workdir:./project
+at:./project
 timeout:120s
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"build completed, output: ./dist/"}
+{"id":"t3","code":"20","text":"success","data":"build completed, output: ./dist/"}
 ```
 
 ### 运行测试
 
 ```atp
 terminal#t4:npm test
-workdir:./project
+at:./project
 timeout:60s
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"23 tests passed, 0 failed"}
+{"id":"t4","code":"20","text":"success","data":"23 tests passed, 0 failed"}
 ```
 
 ### 压缩静态资源
@@ -63,5 +63,5 @@ level:9
 ```
 
 ```json
-{"id":"z1","code":0,"text":"success","data":"./deploy/frontend.zip"}
+{"id":"z1","code":"20","text":"success","data":"./deploy/frontend.zip"}
 ```

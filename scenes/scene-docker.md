@@ -7,7 +7,7 @@ terminal#t1:docker run -d --name my_nginx -p 8080:80 nginx:latest
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"container my_nginx started"}
+{"id":"t1","code":"20","text":"success","data":"container my_nginx started"}
 ```
 
 ---
@@ -19,7 +19,7 @@ terminal#t2:docker ps
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"my_nginx  nginx:latest  Up 5 minutes  0.0.0.0:8080->80/tcp"}
+{"id":"t2","code":"20","text":"success","data":"my_nginx  nginx:latest  Up 5 minutes  0.0.0.0:8080->80/tcp"}
 ```
 
 ---
@@ -31,7 +31,7 @@ terminal#t3:docker stop my_nginx
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"my_nginx stopped"}
+{"id":"t3","code":"20","text":"success","data":"my_nginx stopped"}
 ```
 
 ---
@@ -43,7 +43,7 @@ terminal#t4:docker logs my_nginx --tail 20
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"127.0.0.1 - GET /index.html 200"}
+{"id":"t4","code":"20","text":"success","data":"127.0.0.1 - GET /index.html 200"}
 ```
 
 ---
@@ -52,9 +52,9 @@ terminal#t4:docker logs my_nginx --tail 20
 
 ```atp
 terminal#t5:docker-compose up -d
-workdir:./project
+at:./project
 ```
 
 ```json
-{"id":"t5","code":0,"text":"success","data":"all services started"}
+{"id":"t5","code":"20","text":"success","data":"all services started"}
 ```

@@ -11,7 +11,7 @@ cmd:cd /app && git pull && systemctl restart app
 ```
 
 ```json
-{"id":"s1","code":0,"text":"success","data":"server1: deployed"}
+{"id":"s1","code":"20","text":"success","data":"server1: deployed"}
 ```
 
 ```atp
@@ -23,7 +23,7 @@ cmd:cd /app && git pull && systemctl restart app
 ```
 
 ```json
-{"id":"s2","code":0,"text":"success","data":"server2: deployed"}
+{"id":"s2","code":"20","text":"success","data":"server2: deployed"}
 ```
 
 ---
@@ -35,7 +35,7 @@ fetch#f1:https://api.example.com/health
 ```
 
 ```json
-{"id":"f1","code":0,"text":"success","data":"{\"status\":\"ok\",\"uptime\":\"72h\"}"}
+{"id":"f1","code":"20","text":"success","data":"{\"status\":\"ok\",\"uptime\":\"72h\"}"}
 ```
 
 ---
@@ -48,7 +48,7 @@ timeout:10s
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"no errors found"}
+{"id":"t1","code":"20","text":"success","data":"no errors found"}
 ```
 
 ---
@@ -60,5 +60,5 @@ terminal#t2:echo | openssl s_client -connect example.com:443 2>/dev/null | opens
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"notAfter=Dec 15 23:59:59 2026 GMT"}
+{"id":"t2","code":"20","text":"success","data":"notAfter=Dec 15 23:59:59 2026 GMT"}
 ```

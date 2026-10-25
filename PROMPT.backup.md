@@ -753,7 +753,7 @@ X7k2p9
 ### 指定工作目录执行
 ```
 terminal#rt8s5a:go build -o app
-workdir:./demo
+at:./demo
 ```
 
 ### 指定超时时间
@@ -765,7 +765,7 @@ timeout:2s
 ### 异步执行
 ```
 terminal#rt8s5a:go run server.go
-workdir:./demo
+at:./demo
 async:true
 ```
 
@@ -825,7 +825,7 @@ daemon#rt8s5a:list
 ### 作为后台进程运行（会返回进程ID，状态，运行）
 ```
 daemon#rt8s5a:start
-workdir:./demo4
+at:./demo4
 cmd:go run main.go
 ```
 ### 杀死后台进程
@@ -924,25 +924,25 @@ sys_power#rt8s5a:cancel
 ----
 
 ## 知识库（独立于文件系统的结构化知识文档库，提供带描述的存储）
-knowledge
+doc
 ### 逐页查看
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 page:1
 ```
 ### 检索（全文档检索）
 ```
-knowledge#rt8s5a:需要检索的关键词或内容，不支持通配符
+doc#rt8s5a:需要检索的关键词或内容，不支持通配符
 ```
 ### 分页查看检索内容（如果没有关键字就直接分页查看）
 ```
-knowledge#rt8s5a:需要检索的关键词或内容，不支持通配符
+doc#rt8s5a:需要检索的关键词或内容，不支持通配符
 page:3
 size:15
 ```
 ### 创建或更新知识文件；说明：upsert：./一级分类/二级分类/.../具体文件
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 upsert:./golang/main.md
 describe:单行文档内容描述
 content@00pis3:
@@ -951,13 +951,13 @@ content@00pis3:
 ```
 ### 只更新知识文件的描述
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 upsert:./golang/main.md
 describe:单行文档内容描述
 ```
 ### 只更新知识文件的内容
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 upsert:./golang/main.md
 content@00pis3:
 具体文档内容
@@ -965,23 +965,23 @@ content@00pis3:
 ```
 ### 删除
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 delete:./golang/main.md
 ```
 ### 删除文件夹及文件夹下的所有文件
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 delete:./golang/
 ```
 ### 重命名
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 rename:./golang/main.md
 to:./golang/main2.md
 ```
 ### 读取文档内容
 ```
-knowledge#rt8s5a:
+doc#rt8s5a:
 read:./test.md
 ```
 

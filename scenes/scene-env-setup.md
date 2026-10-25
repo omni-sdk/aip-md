@@ -8,7 +8,7 @@ timeout:120s
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"Go 1.26.5 installed"}
+{"id":"t1","code":"20","text":"success","data":"Go 1.26.5 installed"}
 ```
 
 ---
@@ -16,7 +16,7 @@ timeout:120s
 ## 配置环境变量
 
 ```atp
-create#c1:./env.sh
+make#c1:./env.sh
 text@t1:
 export GOROOT=/usr/local/go
 export GOPATH=$HOME/go
@@ -26,7 +26,7 @@ t1
 ```
 
 ```json
-{"id":"c1","code":0,"text":"success","data":"./env.sh"}
+{"id":"c1","code":"20","text":"success","data":"./env.sh"}
 ```
 
 ---
@@ -35,12 +35,12 @@ t1
 
 ```atp
 terminal#t2:npm install
-workdir:./project
+at:./project
 timeout:120s
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"added 245 packages"}
+{"id":"t2","code":"20","text":"success","data":"added 245 packages"}
 ```
 
 ---
@@ -49,10 +49,10 @@ timeout:120s
 
 ```atp
 terminal#t3:pip install -r requirements.txt
-workdir:./project
+at:./project
 timeout:120s
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"Successfully installed django, numpy, pandas"}
+{"id":"t3","code":"20","text":"success","data":"Successfully installed django, numpy, pandas"}
 ```

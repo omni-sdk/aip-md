@@ -12,7 +12,7 @@ terminal#t1:ss -tlnp
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"LISTEN 0.0.0.0:22  sshd\nLISTEN 0.0.0.0:80  nginx\nLISTEN 127.0.0.1:3306  mariadb"}
+{"id":"t1","code":"20","text":"success","data":"LISTEN 0.0.0.0:22  sshd\nLISTEN 0.0.0.0:80  nginx\nLISTEN 127.0.0.1:3306  mariadb"}
 ```
 
 ### 检查登录日志
@@ -22,7 +22,7 @@ terminal#t2:last -20
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"sa  pts/0  192.168.0.182  Jul 27 12:00"}
+{"id":"t2","code":"20","text":"success","data":"sa  pts/0  192.168.0.182  Jul 27 12:00"}
 ```
 
 ### 检查 SSH 认证日志
@@ -32,7 +32,7 @@ terminal#t3:grep "Failed password" /var/log/auth.log | tail -10
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"Jul 27 11:45 sshd[1234]: Failed password for root from 10.0.0.50"}
+{"id":"t3","code":"20","text":"success","data":"Jul 27 11:45 sshd[1234]: Failed password for root from 10.0.0.50"}
 ```
 
 ### 检查文件完整性
@@ -42,7 +42,7 @@ terminal#t4:sha256sum /usr/bin/sshd /usr/sbin/nginx
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"e3b0c44... /usr/bin/sshd\n98fc1c1... /usr/sbin/nginx"}
+{"id":"t4","code":"20","text":"success","data":"e3b0c44... /usr/bin/sshd\n98fc1c1... /usr/sbin/nginx"}
 ```
 
 ### 查看防火墙规则
@@ -52,7 +52,7 @@ terminal#t5:iptables -L -n -v
 ```
 
 ```json
-{"id":"t5","code":0,"text":"success","data":"Chain INPUT (policy ACCEPT)\nChain FORWARD (policy ACCEPT)\nChain OUTPUT (policy ACCEPT)"}
+{"id":"t5","code":"20","text":"success","data":"Chain INPUT (policy ACCEPT)\nChain FORWARD (policy ACCEPT)\nChain OUTPUT (policy ACCEPT)"}
 ```
 
 ### 扫描可疑进程
@@ -62,5 +62,5 @@ terminal#t6:ps aux | grep -v "\\[" | sort -rnk 3 | head -10
 ```
 
 ```json
-{"id":"t6","code":0,"text":"success","data":"root  1234  nginx\nsa  5678  python3"}
+{"id":"t6","code":"20","text":"success","data":"root  1234  nginx\nsa  5678  python3"}
 ```

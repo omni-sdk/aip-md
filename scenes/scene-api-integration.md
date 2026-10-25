@@ -7,7 +7,7 @@ fetch#f1:https://api.openweathermap.org/data/2.5/weather?q=Beijing&appid=YOUR_KE
 ```
 
 ```json
-{"id":"f1","code":0,"text":"success","data":"{\"weather\":[{\"main\":\"Clear\"}],\"main\":{\"temp\":28.5}}"}
+{"id":"f1","code":"20","text":"success","data":"{\"weather\":[{\"main\":\"Clear\"}],\"main\":{\"temp\":28.5}}"}
 ```
 
 ---
@@ -23,7 +23,7 @@ p2
 ```
 
 ```json
-{"id":"f2","code":0,"text":"success","data":"ok"}
+{"id":"f2","code":"20","text":"success","data":"ok"}
 ```
 
 ---
@@ -38,7 +38,7 @@ h3
 ```
 
 ```json
-{"id":"f3","code":0,"text":"success","data":"{\"name\":\"atp\",\"stargazers_count\":0,\"language\":\"Go\"}"}
+{"id":"f3","code":"20","text":"success","data":"{\"name\":\"atp\",\"stargazers_count\":0,\"language\":\"Go\"}"}
 ```
 
 ---
@@ -50,5 +50,5 @@ terminal#t1:echo "Build completed" | mail -s "CI Notification" admin@example.com
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"email sent"}
+{"id":"t1","code":"20","text":"success","data":"email sent"}
 ```

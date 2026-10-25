@@ -14,7 +14,7 @@ AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平�
 
 直接使用提示词: 将 [PROMPT.md](./PROMPT.md) 的内容复制到大模型的系统提示中，AI 即可学会生成 AIP 指令。
 
-经过 2131 个测试用例验证，详见 [TEST_REPORT.md](./TEST_REPORT.md)。
+测试基线以 AIP 引擎仓库 TEST_REPORT.md 为准（当前 v1.4.1 报告：1538 项用例，1461 通过、17 失败，通过率 98.9%），本文档同步摘要见 [TEST_REPORT.md](./TEST_REPORT.md)。
 
 ---
 
@@ -82,7 +82,12 @@ AIP (Agent Interaction Protocol) 是一套操作指令协议，旨在为 AI、�
 
 场景: 远程设备管理
 说明: 通过 AIP 的 SSH/FTP 指令管理远程服务器
-示例: ssh#s1:192.168.0.100 + execute#t1:systemctl restart nginx
+示例: ssh#s1:
+host:192.168.0.100
+user:admin
+pass:password
+ssh#s1:session_id
+cmd:systemctl restart nginx
 ```
 
 更多场景见上方"场景速览"或 [scenes/](./scenes/) 目录。
@@ -107,7 +112,7 @@ AIP 位于 AI 与操作系统/硬件之间的中间协议层。
                    │ 系统调用
 ┌──────────────────▼──────────────────────────┐
 │  操作系统层                                   │
-│  Linux / Windows / macOS (计划中)            │
+│  Linux / Windows / macOS (电源等部分指令)     │
 │  文件系统、进程管理、网络请求                  │
 └──────────────────┬──────────────────────────┘
                    │
@@ -221,7 +226,7 @@ sentry 值作为哨兵内容边界标识，长度 6~32 位，由随机字母、�
 |------|------|
 | make | 创建文件或目录，可写入内容 |
 | write | 覆盖性修改文件，支持局部行修改 |
-| delete | 删除文件或文件夹（回收至 .trash） |
+| delete | 删除文件或文件夹（trash_limit>0 回收至 .trash，=0 永久删除） |
 | read | 读取文件内容，支持行/字符范围 |
 | list | 列出目录下所有文件 |
 | tree | 查看目录树 |
@@ -246,14 +251,20 @@ sentry 值作为哨兵内容边界标识，长度 6~32 位，由随机字母、�
 | daemon | 后台进程管理 |
 | chmod | 文件权限设置 |
 | chown | 文件归属设置 |
-| power | 系统电源（锁屏、休眠、关机、重启） |
-| knowledge | 知识库管理 |
+| power | 系统电源（锁屏、睡眠、休眠、关机、重启、取消） |
+| doc | 知识库管理 |
 | task | 任务管理 |
 | when | 条件触发执行 |
 | fetch | 访问网络接口、网页、下载文件 |
 | run | 运行 AIP 指令文件 |
+| say | 消息展示（向用户输出内容） |
+| config | 查看/修改运行时配置 |
+| workspace | 查看/修改工作区路径 |
+| desktop_pet | 桌面精灵控制（依赖本地 pet.exe） |
 | help | 获取帮助文档 |
 | version | 获取 AIP 版本 |
+
+> 任一指令可用 `command#id?` 查询其内置使用说明，例如 `make#q1?`、`fetch#q2?`，返回该指令的参数说明与示例；未提供内置说明的指令返回降级提示，指令不存在返回 41。
 
 ---
 

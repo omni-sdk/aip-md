@@ -9,7 +9,7 @@ terminal#t1:uname -a
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"Linux X 6.8.0-136-generic #136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC  x86_64 x86_64 x86_64 GNU/Linux"}
+{"id":"t1","code":"20","text":"success","data":"Linux X 6.8.0-136-generic #136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC  x86_64 x86_64 x86_64 GNU/Linux"}
 ```
 
 ### Windows 系统信息
@@ -19,7 +19,7 @@ terminal#t2:ver
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"Microsoft Windows [Version 10.0.17763.9020]"}
+{"id":"t2","code":"20","text":"success","data":"Microsoft Windows [Version 10.0.17763.9020]"}
 ```
 
 ### Linux 磁盘使用
@@ -29,7 +29,7 @@ terminal#t3:df -h
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"/dev/sda2  215G  13G  192G  7% /"}
+{"id":"t3","code":"20","text":"success","data":"/dev/sda2  215G  13G  192G  7% /"}
 ```
 
 ---
@@ -43,7 +43,7 @@ terminal#t4:ps aux | grep nginx
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"root  1234  nginx: master process"}
+{"id":"t4","code":"20","text":"success","data":"root  1234  nginx: master process"}
 ```
 
 ---
@@ -57,7 +57,7 @@ terminal#t6:ping -c 4 8.8.8.8
 ```
 
 ```json
-{"id":"t6","code":0,"text":"success","data":"4 packets transmitted, 4 received, 0% packet loss"}
+{"id":"t6","code":"20","text":"success","data":"4 packets transmitted, 4 received, 0% packet loss"}
 ```
 
 ### Windows ping
@@ -67,7 +67,7 @@ terminal#t7:ping -n 4 8.8.8.8
 ```
 
 ```json
-{"id":"t7","code":0,"text":"success","data":"Packets: Sent = 4, Received = 4, Lost = 0"}
+{"id":"t7","code":"20","text":"success","data":"Packets: Sent = 4, Received = 4, Lost = 0"}
 ```
 
 ---
@@ -82,7 +82,7 @@ level:6
 ```
 
 ```json
-{"id":"z1","code":0,"text":"success","data":"./project_backup.zip"}
+{"id":"z1","code":"20","text":"success","data":"./project_backup.zip"}
 ```
 
 ---
@@ -95,5 +95,5 @@ to:./restored/
 ```
 
 ```json
-{"id":"uz1","code":0,"text":"success","data":"./restored/"}
+{"id":"uz1","code":"20","text":"success","data":"./restored/"}
 ```

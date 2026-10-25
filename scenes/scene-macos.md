@@ -8,7 +8,7 @@ timeout:120s
 ```
 
 ```json
-{"id":"t1","code":0,"text":"success","data":"wget installed"}
+{"id":"t1","code":"20","text":"success","data":"wget installed"}
 ```
 
 ---
@@ -20,7 +20,7 @@ terminal#t2:system_profiler SPHardwareDataType | grep "Model Name\|Processor\|Me
 ```
 
 ```json
-{"id":"t2","code":0,"text":"success","data":"Model Name: MacBook Pro\nProcessor: Apple M4\nMemory: 32 GB"}
+{"id":"t2","code":"20","text":"success","data":"Model Name: MacBook Pro\nProcessor: Apple M4\nMemory: 32 GB"}
 ```
 
 ---
@@ -32,7 +32,7 @@ terminal#t3:launchctl list | grep com.example
 ```
 
 ```json
-{"id":"t3","code":0,"text":"success","data":"com.example.app  running"}
+{"id":"t3","code":"20","text":"success","data":"com.example.app  running"}
 ```
 
 ---
@@ -44,5 +44,5 @@ terminal#t4:diskutil list | grep "Apple_APFS"
 ```
 
 ```json
-{"id":"t4","code":0,"text":"success","data":"Apple_APFS Container disk1  500.0 GB"}
+{"id":"t4","code":"20","text":"success","data":"Apple_APFS Container disk1  500.0 GB"}
 ```
