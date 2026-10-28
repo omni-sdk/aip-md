@@ -18,6 +18,8 @@ AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平�
 
 说明：本仓库当前仅公开协议规范与文档。AIP 引擎（aip-go）已持续开发迭代数十个版本，计划于 2027 年 7 月正式开放引擎代码；在此之前如有接入或试用需要，可通过邮箱 joe_sen@yeah.net 联系作者。
 
+▶ 模型兼容性: [DeepSeek 14B 级及以上模型配合完整 AIP 说明可稳定生成正确指令并驱动智能家电，详见 MODEL_COMPATIBILITY.md](./MODEL_COMPATIBILITY.md)
+
 ---
 
 ▶ 场景速览: [文件操作](./scenes/scene-file-crud.md) · [物联网控制](./scenes/scene-iot-control.md) · [系统指令](./scenes/scene-system-command.md) · [远程管理](./scenes/scene-remote-management.md) · [AI 工具调用](./scenes/scene-ai-tool-calling.md) · [代码运行](./scenes/scene-code-run.md) · [数据库](./scenes/scene-database.md) · [Docker](./scenes/scene-docker.md) · [Git](./scenes/scene-git.md) · [网络诊断](./scenes/scene-network.md) · [定时备份](./scenes/scene-cron-backup.md) · [系统监控](./scenes/scene-monitor.md) · [智能家居](./scenes/scene-smart-home.md) · [DevOps](./scenes/scene-devops.md) · [错误处理](./scenes/scene-error-handling.md) · [教学](./scenes/scene-teaching.md) · [更多...](./scenes/)
