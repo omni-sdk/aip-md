@@ -373,7 +373,7 @@ payload:{"name":"test"}
 |------|------|
 | 作者 | Shi XIngyue |
 | Gitee | [omni-kit](https://gitee.com/omni-kit) |
-| GitCode | [joe_sen](https://gitcode.com/joe_sen) |
+| AtomGit | [omni-kit](https://atomgit.com/omni-kit) |
 | 邮箱 | joe_sen@yeah.net |
 | 许可证 | MIT License |
 
