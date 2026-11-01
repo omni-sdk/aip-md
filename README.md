@@ -6,6 +6,8 @@ The Universal Language for AI-OS Interaction.
 
 [English Document](./README_EN.md)
 
+> **能力边界（设计宪法）**：AIP 不是 ETL 工具，不承担数据库写入；不是批量编排工具，不承担上千文件的循环与并发；不是脚本语言，不引入循环、变量、表达式。场景无限，指令有限——新场景优先落到设备命名空间与场景配方，核心指令集封顶约 50 条。详见 [BOUNDARIES.md](./BOUNDARIES.md)。
+
 ---
 
 你只需要几分钟就学会让 AI 生成指令来操作系统、控制设备。
@@ -298,6 +300,28 @@ sentry 值作为哨兵内容边界标识，长度 6~32 位，由随机字母、�
 | help | 获取帮助文档 |
 | version | 获取 AIP 版本 |
 
+### 扩容规划中的新指令（13 条，按族组织）
+
+以下指令为规划稿，详见 [instructions/](./instructions/)。参数极简，主参数 1 个，从属参数不超过 3 个。
+
+| 族 | 指令 | 说明 |
+|----|------|------|
+| data | struct | 结构化数据取值写入，json/yaml/csv/toml 合一 |
+| data | hash | 摘要校验，发布比对与去重 |
+| data | diff | 文本与目录比对，跨平台统一 |
+| sys | sysinfo | 资源快照，含端口占用 |
+| sys | process | 进程观测与终止 |
+| sys | clock | 时间获取与换算 |
+| net | netcheck | 连通性诊断，五模式合一 |
+| ops | wait | 条件等待，once 等一次 watch 持续监听 |
+| ops | schedule | 进程内轻量定时 |
+| ops | logq | 日志定向查询 |
+| ops | template | 模板渲染 |
+| ops | notify | 结果推送 |
+| ops | dbq | 数据库查询，仅 SQLite 只读 |
+
+命名空间推进两步：当前文档与索引按族组织，注册仍扁平；引擎支持后，新增指令同时接受 族.指令#id 与 指令#id 两种写法，旧指令不改名。
+
 > 任一指令可用 `command#id?` 查询其内置使用说明，例如 `make#q1?`、`fetch#q2?`，返回该指令的参数说明与示例；未提供内置说明的指令返回降级提示，指令不存在返回 41。
 
 ---
@@ -321,7 +345,7 @@ read#r1:./project/README.md
 ```
 execute#t1:echo hello
 execute#t2:go build -o app
-at:./demo
+cwd:./demo
 terminal#t3:echo world
 ```
 

@@ -28,7 +28,7 @@ terminal#t2:mariadb -u root -p123456 -e "CREATE DATABASE my_app;"
 
 ```atp
 terminal#t3:mariadb -u root -p123456 my_app < ./backup.sql
-at:./data
+cwd:./data
 ```
 
 ```json
@@ -41,7 +41,7 @@ at:./data
 
 ```atp
 terminal#t4:mariadb-dump -u root -p123456 my_app > ./backup.sql
-at:./data
+cwd:./data
 ```
 
 ```json

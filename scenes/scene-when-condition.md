@@ -4,7 +4,7 @@
 
 ```atp
 when#w1:terminal#build:go build -o app.exe
-at:./project
+cwd:./project
 if:[build.code]==20
 then@then1:
 terminal#deploy:scp app.exe user@server:/app/

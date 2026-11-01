@@ -52,7 +52,7 @@ terminal#t4:docker logs my_nginx --tail 20
 
 ```atp
 terminal#t5:docker-compose up -d
-at:./project
+cwd:./project
 ```
 
 ```json

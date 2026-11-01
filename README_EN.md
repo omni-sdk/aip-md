@@ -241,7 +241,7 @@ read#r1:./project/README.md
 ```
 execute#t1:echo hello
 execute#t2:go build -o app
-at:./demo
+cwd:./demo
 terminal#t3:echo world
 ```
 
