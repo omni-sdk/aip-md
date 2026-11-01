@@ -4,7 +4,7 @@
 
 ```atp
 terminal#t1:go build -o app.exe ./cmd/main.go
-at:./project
+cwd:./project
 ```
 
 ```json
@@ -17,7 +17,7 @@ at:./project
 
 ```atp
 terminal#t2:python3 main.py
-at:./project
+cwd:./project
 ```
 
 ```json
@@ -30,7 +30,7 @@ at:./project
 
 ```atp
 terminal#t3:pip install -r requirements.txt
-at:./project
+cwd:./project
 ```
 
 ```json
@@ -43,7 +43,7 @@ at:./project
 
 ```atp
 terminal#t4:go test ./...
-at:./project
+cwd:./project
 timeout:60s
 ```
 
@@ -57,7 +57,7 @@ timeout:60s
 
 ```atp
 terminal#t5:gofmt -w .
-at:./project
+cwd:./project
 ```
 
 ```json

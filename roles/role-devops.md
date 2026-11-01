@@ -9,7 +9,7 @@ DevOps 工程师负责 CI/CD 流水线、容器编排、批量部署和自动化
 
 ```atp
 terminal#t1:go build -o app.exe ./cmd/main.go
-at:./project
+cwd:./project
 timeout:120s
 ```
 
@@ -21,7 +21,7 @@ timeout:120s
 
 ```atp
 terminal#t2:go test ./... -cover
-at:./project
+cwd:./project
 timeout:120s
 ```
 
@@ -33,7 +33,7 @@ timeout:120s
 
 ```atp
 terminal#t3:docker build -t myapp:latest . && docker push registry.example.com/myapp:latest
-at:./project
+cwd:./project
 timeout:300s
 ```
 
@@ -68,7 +68,7 @@ fetch#f1:https://api.example.com/health
 
 ```atp
 terminal#t4:git revert HEAD --no-edit && git push && ssh deploy@server "cd /app && git pull && systemctl restart app"
-at:./project
+cwd:./project
 ```
 
 ```json

@@ -61,7 +61,7 @@ t1
 
 ```
 execute#t2:go build -o app
-at:./demo
+cwd:./demo
 timeout:60s
 ```
 

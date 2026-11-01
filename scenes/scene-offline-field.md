@@ -17,7 +17,7 @@
 
 ```atp
 execute#sample1:sensorctl read --channel temp --format json
-at:./tools
+cwd:./tools
 timeout:5s
 ```
 
@@ -54,7 +54,7 @@ data:./logs/sensor_20260914.log
 
 ```atp
 when#w1:execute#sample2:sensorctl read --channel temp
-at:./tools
+cwd:./tools
 if:[sample2.data]~=38
 then@t1:
 execute#alarm1:beep -f 880 -l 500

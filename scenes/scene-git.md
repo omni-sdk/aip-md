@@ -4,7 +4,7 @@
 
 ```atp
 terminal#t1:git status --short
-at:./project
+cwd:./project
 ```
 
 ```json
@@ -17,7 +17,7 @@ at:./project
 
 ```atp
 terminal#t2:git add -A && git commit -m "feat: add new feature" --quiet && git push origin main
-at:./project
+cwd:./project
 ```
 
 ```json
@@ -30,7 +30,7 @@ at:./project
 
 ```atp
 terminal#t3:git checkout -b feature/new-module
-at:./project
+cwd:./project
 ```
 
 ```json
@@ -43,7 +43,7 @@ at:./project
 
 ```atp
 terminal#t4:git log --oneline -5
-at:./project
+cwd:./project
 ```
 
 ```json

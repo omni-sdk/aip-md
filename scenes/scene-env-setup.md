@@ -35,7 +35,7 @@ t1
 
 ```atp
 terminal#t2:npm install
-at:./project
+cwd:./project
 timeout:120s
 ```
 
@@ -49,7 +49,7 @@ timeout:120s
 
 ```atp
 terminal#t3:pip install -r requirements.txt
-at:./project
+cwd:./project
 timeout:120s
 ```
 

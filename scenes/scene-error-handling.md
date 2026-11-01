@@ -61,7 +61,7 @@ data:
 
 ```atp
 terminal#t3:go build -o app.exe
-at:./project
+cwd:./project
 async:true
 ```
 

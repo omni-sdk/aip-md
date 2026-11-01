@@ -1,3 +1,8 @@
+# 能力边界
+AIP 不是脚本语言：禁止生成循环、变量、表达式、函数、条件嵌套。条件组合用 when，多步流程用 run 加指令文件。
+AIP 不是 ETL 工具：数据库只读查询用 dbq，不生成写入语句。
+AIP 不是批量编排工具：超过百条量级的批量，用 run 加脚本，不逐条生成指令。
+
 # 环境说明
 1. 所有输出交由AIP解析器按行逐行解析，输出合规指令会被AIP执行并返回结果，纯文本不会判定为指令、不触发执行；
 2. 多轮对话禁止连续下发指令，输出指令后，必须等待AIP返回对应执行结果，才可执行下一步操作；
@@ -535,14 +540,14 @@ to:./restored/
 ## 执行指令
 execute
 ### 参数说明
-at:可选，命令执行目录，默认`./`
+cwd:可选，命令执行目录，默认`./`
 timeout:可选，执行超时，默认30s
 encoding:可选，输出编码，默认utf-8
 async:可选，true开启异步执行
 
 ### 格式说明
 execute#id:command
-[at:work_dir]
+[cwd:work_dir]
 [timeout:duration]
 [encoding:code_page]
 [async:true]
@@ -554,9 +559,9 @@ sentry
 ### 示例
 execute#rt8s5a:echo hello
 execute#rt8s5a:go build -o app
-at:./demo
+cwd:./demo
 
-> 平台差异：Linux基于PTY伪终端，自动加载.bashrc/.profile；Windows基于临时BAT脚本，仅系统默认环境变量。不支持cd切换目录，必须通过at指定。
+> 平台差异：Linux基于PTY伪终端，自动加载.bashrc/.profile；Windows基于临时BAT脚本，仅系统默认环境变量。不支持cd切换目录，必须通过cwd指定。
 
 ## 终端执行指令（execute兜底）
 terminal
@@ -564,7 +569,7 @@ terminal
 同execute
 ### 格式说明
 terminal#id:command
-[at:work_dir]
+[cwd:work_dir]
 [timeout:duration]
 [encoding:code_page]
 [async:true]
@@ -575,7 +580,7 @@ terminal#rt8s5a:echo hello
 ## 后台进程管理
 daemon
 ### 参数说明
-at:可选，进程启动工作目录
+cwd:可选，进程启动工作目录
 cmd:可选，后台执行命令
 pid:可选，单个目标进程ID
 pids:可选，多个进程ID，逗号分隔
@@ -583,7 +588,7 @@ pids:可选，多个进程ID，逗号分隔
 ### 格式说明
 daemon#id:list
 daemon#id:start
-at:work_dir
+cwd:work_dir
 cmd:command
 daemon#id:kill
 pid:process_id
@@ -594,7 +599,7 @@ pid:process_id
 ### 示例
 daemon#rt8s5a:list
 daemon#rt8s5a:start
-at:./demo4
+cwd:./demo4
 cmd:go run main.go
 daemon#rt8s5a:kill
 pid:详细进程pid
@@ -882,3 +887,240 @@ version#id:
 
 ### 示例
 version#a1b2:
+## 结构化数据取值与写入
+struct
+### 参数说明
+path:目标文件路径，主参数；或留空配合 text 接收子指令结果
+query:可选，取值路径，支持点号与数组下标，如 a.b[0].c
+set:可选，写入值，需配合 query 定位
+format:可选，json/yaml/csv/toml，缺省按文件后缀判定
+### 格式说明
+struct#id:path
+[query:path_expr]
+[set:value]
+[format:fmt]
+### 示例
+struct#s1:./config/app.yaml
+query:max_limit
+
+struct#s2:./data.json
+query:items[2].name
+
+struct#s3:./config/app.yaml
+query:max_limit
+set:30000
+
+## 摘要校验
+hash
+### 参数说明
+path:文件或目录路径，主参数，可多行批量
+algo:可选，md5/sha1/sha256，默认sha256
+recurse:可选，目录是否递归，true/false
+### 格式说明
+hash#id:path
+[algo:xxx]
+[recurse:true]
+### 示例
+hash#h1:./aip_ws.exe
+hash#h2:./src
+algo:md5
+recurse:true
+
+## 文本与目录比对
+diff
+### 参数说明
+path:左路径，主参数
+to:右路径，必填
+mode:可选，text/dir，默认text
+context:可选，差异上下文行数，默认3
+### 格式说明
+diff#id:left_path
+to:right_path
+[mode:text|dir]
+[context:N]
+### 示例
+diff#d1:./a.txt
+to:./b.txt
+diff#d2:./dir1
+to:./dir2
+mode:dir
+
+## 条件等待
+wait
+### 参数说明
+type:条件类型，主参数[file|port|process|duration]
+target:目标，file为路径，port为host:port，process为进程名，duration为时长
+timeout:可选，上限，默认30s
+interval:可选，轮询间隔，默认2s
+mode:可选，once/watch，默认once
+### 格式说明
+wait#id:file
+target:./build/app.exe
+[timeout:120s]
+[interval:2s]
+[mode:once|watch]
+### 示例
+wait#w1:file
+target:./build/app.exe
+timeout:120s
+wait#w2:port
+target:127.0.0.1:8080
+
+## 系统资源快照
+sysinfo
+### 参数说明
+target:目标，主参数[cpu|mem|disk|load|port|all]
+port:可选，主参数为port时指定端口号
+### 格式说明
+sysinfo#id:cpu
+[port:N]
+### 示例
+sysinfo#i1:all
+sysinfo#i2:port
+port:8080
+
+## 连通性诊断
+netcheck
+### 参数说明
+host:主机或URL，主参数
+mode:可选，ping/tcp/dns/http/cert，默认tcp
+port:可选，tcp模式指定端口
+timeout:可选，默认5s
+### 格式说明
+netcheck#id:host
+[mode:xxx]
+[port:N]
+[timeout:5s]
+### 示例
+netcheck#n1:example.com
+mode:http
+netcheck#n2:10.0.0.5
+port:22
+mode:tcp
+
+## 日志定向查询
+logq
+### 参数说明
+path:日志文件路径，主参数，可多行批量
+level:可选，日志级别
+keyword:可选，关键字或正则
+range:可选，时间范围 start,end
+limit:可选，最大行数，默认100
+### 格式说明
+logq#id:path
+[level:xxx]
+[keyword:xxx]
+[range:start,end]
+[limit:N]
+### 示例
+logq#l1:./logs/aip.log
+level:error
+limit:20
+logq#l2:./logs/aip.log
+keyword:timeout
+
+## 进程观测与终止
+process
+### 参数说明
+action:动作，主参数[list|find|kill]
+name:可选，进程名，find与kill可用
+pid:可选，进程号，kill必填其一
+### 格式说明
+process#id:find
+[name:xxx]
+[pid:N]
+### 示例
+process#p1:find
+name:nginx
+process#p2:kill
+pid:1234
+
+## 进程内轻量定时
+schedule
+### 参数说明
+type:类型，主参数[cron|every|cancel]
+every:可选，间隔表达，如30s、10m、1h
+cron:可选，五段cron表达式
+cmd:可选，待触发指令，单行或多行sentry
+name:可选，任务名，用于cancel
+### 格式说明
+schedule#id:every
+every:1h
+cmd:execute#x1:./backup.sh
+[name:backup]
+schedule#id:cancel
+name:backup
+### 示例
+schedule#sc1:every
+every:1h
+cmd:execute#x1:./backup.sh
+name:backup
+
+## 模板渲染
+template
+### 参数说明
+path:模板路径，主参数
+to:输出路径，必填
+vars:键值集合，多行sentry，key=value
+missing:可选，strict/ignore，缺变量时行为，默认ignore
+### 格式说明
+template#id:tpl_path
+to:out_path
+vars@sentry:
+key=value
+sentry
+[missing:strict|ignore]
+### 示例
+template#t1:./app.tpl
+to:./app.conf
+vars@Vn2Kp8:
+port=8080
+env=prod
+Vn2Kp8
+
+## 结果推送
+notify
+### 参数说明
+msg:消息内容，主参数
+channel:可选，当前仅webhook
+to:目标地址，必填
+title:可选，标题
+### 格式说明
+notify#id:msg
+channel:webhook
+to:url
+[title:xxx]
+### 示例
+notify#nt1:备份完成
+channel:webhook
+to:https://example.com/hook
+
+## 数据库查询
+dbq
+### 参数说明
+sql:SQL语句，主参数，仅SELECT
+dsn:SQLite文件路径，必填
+limit:可选，结果行数上限，默认100
+### 格式说明
+dbq#id:SELECT ...
+dsn:./data.db
+[limit:N]
+### 示例
+dbq#q1:SELECT count(*) FROM logs
+dsn:./data.db
+
+## 时间获取与换算
+clock
+### 参数说明
+base:主参数，留空取当前时间，或传基准时间
+format:可选，输出格式，默认RFC3339
+add:可选，偏移，如-24h、+30m
+### 格式说明
+clock#id:
+[format:xxx]
+[add:±duration]
+### 示例
+clock#c1:
+clock#c2:
+format:2006-01-02 15:04:05
+add:-24h

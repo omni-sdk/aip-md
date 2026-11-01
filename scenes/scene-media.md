@@ -4,7 +4,7 @@
 
 ```atp
 terminal#t1:ffmpeg -i input.avi -c:v libx264 -c:a aac output.mp4
-at:./videos
+cwd:./videos
 timeout:300s
 ```
 
@@ -18,7 +18,7 @@ timeout:300s
 
 ```atp
 terminal#t2:ffmpeg -i video.mp4 -vn -acodec mp3 audio.mp3
-at:./videos
+cwd:./videos
 timeout:120s
 ```
 
@@ -32,7 +32,7 @@ timeout:120s
 
 ```atp
 terminal#t3:for f in *.png; do convert "$f" -quality 80 "compressed_$f"; done
-at:./images
+cwd:./images
 timeout:120s
 ```
 
@@ -46,7 +46,7 @@ timeout:120s
 
 ```atp
 terminal#t4:ffmpeg -i video.mp4 -ss 00:00:05 -vframes 1 thumb.jpg
-at:./videos
+cwd:./videos
 ```
 
 ```json

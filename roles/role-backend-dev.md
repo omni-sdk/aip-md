@@ -9,7 +9,7 @@
 
 ```atp
 terminal#t1:go run ./cmd/server.go
-at:./project
+cwd:./project
 async:true
 ```
 
@@ -21,7 +21,7 @@ async:true
 
 ```atp
 terminal#t2:mariadb -u root -p123456 my_app < ./migrations/001_init.sql
-at:./project
+cwd:./project
 ```
 
 ```json
@@ -52,7 +52,7 @@ terminal#t4:redis-cli FLUSHDB
 
 ```atp
 terminal#t5:gofmt -l .
-at:./project
+cwd:./project
 ```
 
 ```json

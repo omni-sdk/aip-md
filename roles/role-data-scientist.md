@@ -9,7 +9,7 @@
 
 ```atp
 terminal#t1:python3 analysis.py --input data.csv --output result.json
-at:./project
+cwd:./project
 timeout:300s
 ```
 
@@ -32,7 +32,7 @@ timeout:120s
 
 ```atp
 terminal#t3:python3 -c "import pandas as pd; df = pd.read_csv('data.csv'); print(df.describe())"
-at:./data
+cwd:./data
 ```
 
 ```json
@@ -43,7 +43,7 @@ at:./data
 
 ```atp
 terminal#t4:python3 train.py --epochs 50 --batch-size 32 --output model.pkl
-at:./project
+cwd:./project
 timeout:600s
 ```
 

@@ -33,7 +33,7 @@ t1
 
 ```atp
 terminal#t2:bash ./backup.sh
-at:./
+cwd:./
 ```
 
 ```json

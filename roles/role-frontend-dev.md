@@ -9,7 +9,7 @@
 
 ```atp
 terminal#t1:npm install
-at:./project
+cwd:./project
 timeout:120s
 ```
 
@@ -21,7 +21,7 @@ timeout:120s
 
 ```atp
 terminal#t2:npm run dev
-at:./project
+cwd:./project
 async:true
 ```
 
@@ -33,7 +33,7 @@ async:true
 
 ```atp
 terminal#t3:npm run build
-at:./project
+cwd:./project
 timeout:120s
 ```
 
@@ -45,7 +45,7 @@ timeout:120s
 
 ```atp
 terminal#t4:npm test
-at:./project
+cwd:./project
 timeout:60s
 ```
 
