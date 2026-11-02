@@ -206,7 +206,7 @@ to ensure instruction integrity.
 | chmod | Set file permissions |
 | chown | Set file ownership |
 | power | System power (lock, sleep, hibernate, shutdown, reboot, cancel) |
-| doc | Knowledge base management |
+| knowledge | Knowledge base management |
 | task | Task management |
 | when | Conditional trigger execution |
 | fetch | Access network APIs, web pages, download files |

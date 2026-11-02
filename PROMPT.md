@@ -670,39 +670,39 @@ power#rt8s5a:shutdown
 delay:1m5s
 
 ## 知识库
-doc
+knowledge
 ### 参数说明
 page,size,upsert,describe,content,delete,rename,to,read,range
 ### 格式说明
-doc#id:
+knowledge#id:
 page:N
 size:M
-doc#id:keyword
+knowledge#id:keyword
 page:N
 size:M
-doc#id:
+knowledge#id:
 upsert:category/path/file.md
 [describe:doc_desc]
 [content@sentry:
 doc_content
 sentry]
-doc#id:
+knowledge#id:
 delete:category/path/file.md
-doc#id:
+knowledge#id:
 read:category/path/file.md
 [range:start,end]
 
 ### 示例
-doc#rt8s5a:
+knowledge#rt8s5a:
 page:1
-doc#rt8s5a:需要检索的关键词或内容
-doc#rt8s5a:
+knowledge#rt8s5a:需要检索的关键词或内容
+knowledge#rt8s5a:
 upsert:./golang/main.md
 describe:单行文档内容描述
 content@00pis3:
 具体文档内容
 00pis3
-doc#rt8s5a:
+knowledge#rt8s5a:
 read:./test.md
 
 ## 任务管理
