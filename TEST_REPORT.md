@@ -23,7 +23,7 @@
 
 1. 文件与文本操作指令全部 100% 通过：make/write/read/delete/rename/copy/move/list/tree/stat/find/insert/replace，含空格路径与压力用例（文件操作压力 510 项全通过）。
 2. 网络与通信指令 100% 通过：fetch（含 8 种解析模式）、ftp、ssh。
-3. 管理与交互指令 100% 通过：doc（知识库）、task、daemon、config、chmod、chown、power、uname、zip、unzip、when、run、save、regex、length。
+3. 管理与交互指令 100% 通过：knowledge（知识库）、task、daemon、config、chmod、chown、power、uname、zip、unzip、when、run、save、regex、length。
 4. 未通过项集中在 execute / terminal 的 Windows 平台场景：管道重定向、变量边界、系统信息、空格路径、编码，属平台差异导致，非协议缺陷。
 
 ---
@@ -80,6 +80,6 @@
 
 aip-md 中的场景与角色示例统一使用现行指令与状态码：
 - 创建文件/目录统一使用 make（旧版 create 已弃用）
-- 知识库统一使用 doc（旧版 knowledge 已弃用）
+- 知识库统一使用 knowledge（旧版 doc 已弃用，doc 返回 41 未注册）
 - 状态码统一为两位数字符串，成功为 "20"
-- 工作目录参数统一为 at（旧版 workdir 已弃用）
+- 工作目录参数统一为 cwd（旧版 at、workdir 均已弃用）
