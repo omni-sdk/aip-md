@@ -178,6 +178,21 @@ AIP 不是 ETL 工具，不做数据库写入；不是批量编排工具，不�
 
 ## 九、如何接入
 
+### 9.1 多语言引擎
+
+AIP 不绑定语言。以下实现与 Go 核心对齐，均可直接跑指令：
+
+| 实现 | 语言 | 版本 | 说明 |
+|------|------|------|------|
+| aip-nodejs | Node.js | 2.0.0 | SDK + WebSocket 服务，167 项测试通过 |
+| aip-python | Python ≥ 3.8 | 1.4.9 | 38 条指令，与 Go 核心完全对齐 |
+| aip-cpp | C++17 | — | 36 条指令，零外部依赖，含 WebSocket 服务 |
+| aip-java | Java ≥ 17 | 2.0.0 | 零外部依赖，纯 JDK 标准库，含 WebSocket 帧、HTTP、FTP、zip |
+
+源码入口：[AtomGit omni-kit](https://atomgit.com/omni-kit)
+
+### 9.2 接入步骤
+
 1. 将 [PROMPT.md](./PROMPT.md) 的内容复制到大模型的系统提示中。
 2. 让模型按 AIP 语法生成指令，原样交给解析器。
 3. 解析器返回回执后，模型按 `code` 决定下一步。

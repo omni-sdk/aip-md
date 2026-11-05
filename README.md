@@ -20,7 +20,9 @@ AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平�
 
 测试基线以 AIP 引擎仓库 TEST_REPORT.md 为准（当前 v1.4.1 报告：1538 项用例，1461 通过、17 失败，通过率 98.9%），本文档同步摘要见 [TEST_REPORT.md](./TEST_REPORT.md)。
 
-说明：本仓库当前仅公开协议规范与文档。AIP 引擎（aip-go）已持续开发迭代数十个版本，计划于 2027 年 7 月正式开放引擎代码；在此之前如有接入或试用需要，可通过邮箱 joe_sen@yeah.net 联系作者。
+▶ 多语言引擎（可运行）: [aip-nodejs](./aip-nodejs) · [aip-python](./aip-python) · [aip-cpp](./aip-cpp) · [aip-java](./aip-java) —— 均与 Go 核心对齐，源码托管于 [AtomGit omni-kit](https://atomgit.com/omni-kit)
+
+说明：本仓库当前仅公开协议规范与文档。AIP 引擎（aip-go）已持续开发迭代数十个版本，计划于 2027 年 7 月正式开放引擎代码；在此之前，可直接使用上述多语言实现跑通指令，或通过邮箱 joe_sen@yeah.net 联系作者。
 
 ▶ 模型兼容性: [DeepSeek 14B 级及以上模型配合完整 AIP 说明可稳定生成正确指令并驱动智能家电，详见 MODEL_COMPATIBILITY.md](./MODEL_COMPATIBILITY.md)
 
