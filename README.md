@@ -14,6 +14,8 @@ The Universal Language for AI-OS Interaction.
 
 AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平台自动化操作、IoT 设备指令控制、远程服务器管理、教学场景等。
 
+▶ 想让模型立刻上手: [USE-AIP.md](./USE-AIP.md) —— 一份让 LLM 读完就想用的 AIP 入门文档
+
 直接使用提示词: 将 [PROMPT.md](./PROMPT.md) 的内容复制到大模型的系统提示中，AI 即可学会生成 AIP 指令。
 
 测试基线以 AIP 引擎仓库 TEST_REPORT.md 为准（当前 v1.4.1 报告：1538 项用例，1461 通过、17 失败，通过率 98.9%），本文档同步摘要见 [TEST_REPORT.md](./TEST_REPORT.md)。
