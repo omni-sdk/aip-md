@@ -215,21 +215,23 @@ LLM 根据 code 与 text 判断下一步：
 
 ---
 
-● 与市面上各种方案的对比
+● 与常见方案的定位对比
 
-LEP 的纯文本设计对 AI 生成更友好。下表从语法、跨平台、多行、事务追踪、权限隔离、AI 友好、扩展性七个维度，横向对比 LEP 与常见方案。
+LEP 面向"LLM 直接生成文本指令、由本地或远程引擎解析执行"这一具体场景。下表比较的是各方案的设计定位与典型特征，不构成优劣判定。每种方案都有其明确的适用边界，选型应结合场景需求，而非简单替代关系。
 
-| 方案 | 语法 | 跨平台 | 多行 | 事务追踪 | 权限隔离 | AI 友好 | 扩展性 |
-|------|------|:------:|:----:|:--------:|:--------:|:-------:|:------:|
-| **LEP** | `execute#t1:echo hi` | ✅ | ✅ 哨兵 | ✅ id | ✅ workspace | ✅ 纯文本，无需转义 | ✅ 热插拔 |
-| Function Calling | JSON 嵌套调用 | ❌ | ❌ | ❌ | ❌ | ❌ 需 JSON 转义 | ❌ |
-| Shell 脚本 | bash / bat 语法 | ❌ | ✅ | ❌ | ❌ | ❌ 语法复杂 | ❌ |
-| Ansible | YAML playbook | ✅ | ✅ | ❌ | ❌ | ❌ YAML 繁琐 | ✅ |
-| MCP | JSON-RPC | ❌ | ❌ | ✅ | ❌ | ❌ 需 JSON 转义 | ✅ |
-| REST API | HTTP + JSON | ❌ | ❌ | ❌ | ❌ | ❌ 需独立定义 | ❌ |
-| gRPC | Protobuf | ❌ | ❌ | ❌ | ❌ | ❌ 编译依赖 | ❌ |
+| 方案 | 设计定位 | 表达形式 | 与 LEP 的差异 |
+|------|----------|----------|----------------|
+| LEP | LLM 与设备/系统之间的文本指令协议 | 纯文本，`command#id:参数` | 自身定位，见上文 |
+| Function Calling | 模型平台提供的结构化工具调用接口 | JSON 对象 | 由平台路由与编排，需严格 JSON 转义 |
+| Shell 脚本 | 操作系统原生脚本 | bash / bat | 面向人工编写，跨平台与权限差异需自行处理 |
+| Ansible | 配置管理与批量编排 | YAML playbook | 面向幂等的声明式批量任务，目标机通常需 Python 环境 |
+| MCP | LLM 与外部工具、数据源的标准化连接协议 | JSON-RPC | 侧重工具发现与上下文接入，传输与执行由宿主实现 |
+| REST API | 服务之间的网络接口 | HTTP + JSON | 面向服务边界，接口与鉴权需预先定义 |
+| gRPC | 高性能远程过程调用 | Protobuf + HTTP/2 | 需 IDL 编译，适合强类型的服务间通信 |
 
-以最常用的 `echo hi` 为例，LEP 写作 `execute#t1:echo hi`（24 字符），JSON Function Calling 则需 `{"tool":"execute","id":"t1","parameters":{"command":"echo hi"}}`（96 字符）。LEP 无需转义、无嵌套括号，token 消耗更少，边界由 id + sentry 双重保障。
+各方案并非互相排斥：LEP 可以调用 REST API、gRPC 服务或 Shell 脚本，也可以作为 MCP 工具的底层执行方式。差异主要在于职责划分——LEP 只负责"把 LLM 的意图安全、可审计地落到执行层"。
+
+在纯文本表达的紧凑性上，以 `echo hi` 为例：LEP 写作 `execute#t1:echo hi`（24 字符），等效的 JSON Function Calling 表达为 `{"tool":"execute","id":"t1","parameters":{"command":"echo hi"}}`（96 字符）。这一对比仅说明单条指令的书写成本，不代表整体能力、性能或适用范围的优劣。
 
 ---
 
