@@ -38,7 +38,7 @@ algo:sha256
 notify#n1:发布完成
 channel:webhook
 to:https://example.com/hook
-title:AIP 发布
+title:LEP 发布
 ```
 
 ### 衔接检查

@@ -1,6 +1,6 @@
 /**
  * 极简 JSON 解析器（递归下降）
- * 仅依赖标准库，用于与 AIP 解析器做代码量对照
+ * 仅依赖标准库，用于与 LEP 解析器做代码量对照
  */
 function parseJSON(text) {
   let i = 0;

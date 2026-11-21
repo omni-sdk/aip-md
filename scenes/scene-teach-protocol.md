@@ -1,7 +1,7 @@
-# 用 AIP 教协议思维
+# 用 LEP 教协议思维
 
 > 不是教编程，是教指令、边界、事务、状态码这套思维。
-> AIP 把抽象的协议概念，变成了可动手、可观察、可犯错的具体操作。
+> LEP 把抽象的协议概念，变成了可动手、可观察、可犯错的具体操作。
 
 ---
 
@@ -36,7 +36,7 @@ data:./demo/
 ```atp
 make#s2:./demo/hello.txt
 text@m1:
-Hello AIP
+Hello LEP
 ```
 
 引擎返回：
@@ -54,7 +54,7 @@ text:parameter block not closed, missing m1
 ```atp
 make#s2:./demo/hello.txt
 text@m1:
-Hello AIP
+Hello LEP
 m1
 ```
 
@@ -171,4 +171,4 @@ d1
 
 - 抽象的"协议"概念，被拆成五个可动手的步骤
 - 学生不是在背规则，而是在**犯错、看返回、理解状态码**
-- AIP 是教协议思维最好的载体：它简单、可执行、反馈精准
+- LEP 是教协议思维最好的载体：它简单、可执行、反馈精准

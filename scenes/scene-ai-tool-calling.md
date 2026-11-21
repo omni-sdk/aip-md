@@ -4,13 +4,13 @@
 
 用户说："帮我在桌面上创建一个名为 photos 的文件夹"
 
-AI 生成的 AIP 指令：
+AI 生成的 LEP 指令：
 
 ```atp
 make#c1:./photos/
 ```
 
-AIP 引擎执行并返回：
+LEP 引擎执行并返回：
 
 ```text
 id:c1
@@ -25,13 +25,13 @@ data:./photos/
 
 用户说："查看一下服务器的磁盘使用情况"
 
-AI 生成的 AIP 指令：
+AI 生成的 LEP 指令：
 
 ```atp
 terminal#t1:df -h
 ```
 
-AIP 引擎执行并返回：
+LEP 引擎执行并返回：
 
 ```text
 id:t1
@@ -49,7 +49,7 @@ d1
 
 用户说："把客厅的灯关掉"
 
-AI 生成的 AIP 指令（需设备端实现 AIP 引擎）：
+AI 生成的 LEP 指令（需设备端实现 LEP 引擎）：
 
 ```atp
 light#t1:OFF
@@ -71,7 +71,7 @@ data:living_room light turned off
 
 用户说："重启 192.168.0.100 服务器上的 nginx"
 
-AI 生成的 AIP 指令：
+AI 生成的 LEP 指令：
 
 ```atp
 ssh#s1:
@@ -80,7 +80,7 @@ user:admin
 pass:password123
 ```
 
-AIP 引擎执行并返回：
+LEP 引擎执行并返回：
 
 ```text
 id:s1

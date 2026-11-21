@@ -1,12 +1,12 @@
-# AIP 如何支持跨平台？
+# LEP 如何支持跨平台？
 
 ## 问题
 
-AIP 在 Linux 和 Windows 上的行为是否一致？
+LEP 在 Linux 和 Windows 上的行为是否一致？
 
 ## 解答
 
-AIP 的指令格式在 Linux 和 Windows 上是完全一致的，但底层实现不同：
+LEP 的指令格式在 Linux 和 Windows 上是完全一致的，但底层实现不同：
 - Linux: 使用 PTY 伪终端，支持交互式命令和后台进程
 - Windows: 使用临时 BAT 脚本执行，功能等价
 

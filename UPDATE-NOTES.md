@@ -9,13 +9,13 @@
 - 已回执验证的限制：workspace 未强制限制、id 未强制去重、网络故障未使用 55 码、并发写同一文件存在丢失、Windows 下 sleep 不可用、编码需显式指定、截断续读可用、异步回执存在但生命周期未完整验证。
 - 仍未验证项：43/44/45 触发条件、55/56 故障码、异步完整链路、跨平台与 Big5 编码、多客户端并发语义。
 
-### 二、新增 USE-AIP.md
+### 二、新增 USE-LEP.md
 
 面向 LLM 的入门文档，目标为“读完就想用”：职责单一、零转义、单行优先、回执驱动、最短上手路径、语法速览、常用指令、与 JSON Function Calling 对比、边界、接入、自检清单。
 
 ### 三、README 增加入口
 
-- USE-AIP.md 入口。
+- USE-LEP.md 入口。
 - 多语言引擎链接：aip-nodejs、aip-python、aip-cpp、aip-java，源码托管于 AtomGit omni-kit。
 
 ### 四、ASSESSMENT 结论清理
