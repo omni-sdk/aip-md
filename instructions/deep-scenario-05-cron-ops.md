@@ -46,7 +46,7 @@ name:daily-check
 两条路：
 ```
 process#p1:find
-name:aip_ws
+name:lep_ws
 ```
 或
 ```
@@ -67,12 +67,12 @@ mode:tcp
 
 ```
 process#p2:kill
-name:aip_ws
+name:lep_ws
 ```
 再
 ```
-execute#b1:./aip_ws.exe
-cwd:./aip
+execute#b1:./lep_ws.exe
+cwd:./lep
 async:true
 ```
 

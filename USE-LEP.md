@@ -184,10 +184,10 @@ LEP 不绑定语言。以下实现与 Go 核心对齐，均可直接跑指令：
 
 | 实现 | 语言 | 版本 | 说明 |
 |------|------|------|------|
-| aip-nodejs | Node.js | 2.0.0 | SDK + WebSocket 服务，167 项测试通过 |
-| aip-python | Python ≥ 3.8 | 1.4.9 | 38 条指令，与 Go 核心完全对齐 |
-| aip-cpp | C++17 | — | 36 条指令，零外部依赖，含 WebSocket 服务 |
-| aip-java | Java ≥ 17 | 2.0.0 | 零外部依赖，纯 JDK 标准库，含 WebSocket 帧、HTTP、FTP、zip |
+| lep-nodejs | Node.js | 2.0.0 | SDK + WebSocket 服务，167 项测试通过 |
+| lep-python | Python ≥ 3.8 | 1.4.9 | 38 条指令，与 Go 核心完全对齐 |
+| lep-cpp | C++17 | — | 36 条指令，零外部依赖，含 WebSocket 服务 |
+| lep-java | Java ≥ 17 | 2.0.0 | 零外部依赖，纯 JDK 标准库，含 WebSocket 帧、HTTP、FTP、zip |
 
 源码入口：[AtomGit omni-kit](https://atomgit.com/omni-kit)
 

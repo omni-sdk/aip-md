@@ -46,10 +46,10 @@ pass:xxx
 ```
 ssh#s1:session_id
 put@sentry:
-./aip_ws.exe
+./lep_ws.exe
 sentry
 to@sentry:
-/tmp/aip_ws.exe
+/tmp/lep_ws.exe
 sentry
 ```
 
@@ -65,7 +65,7 @@ sentry
 
 ```
 ssh#s1:session_id
-cmd:systemctl restart aip_ws
+cmd:systemctl restart lep_ws
 ```
 
 推演：

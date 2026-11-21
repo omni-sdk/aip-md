@@ -14,7 +14,7 @@
 
 ### 二、启动 LEP 引擎
 
-LEP 引擎以 WebSocket 服务形态运行（aip_ws.exe），对外提供指令服务。引擎负责解析、预检、执行，并把结果以 LEP 数据格式回传。
+LEP 引擎以 WebSocket 服务形态运行（lep_ws.exe），对外提供指令服务。引擎负责解析、预检、执行，并把结果以 LEP 数据格式回传。
 
 ### 三、发送指令并读取回执
 
@@ -53,7 +53,7 @@ data:./photos/
 ```
 make#c2:./photos/index.txt
 text@t1:
-hello aip
+hello lep
 t1
 ```
 

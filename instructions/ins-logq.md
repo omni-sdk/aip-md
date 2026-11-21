@@ -9,7 +9,7 @@
 logs 按小时切割，排查只能整文件 read，容易截断且浪费上下文。需要一条指令直接拿到 error 级别的最近若干行。
 
 ## 语法与参数
-logq#id:./logs/aip.log
+logq#id:./logs/lep.log
 level:error
 keyword:timeout
 range:2026-11-01T00:00,2026-11-01T12:00
@@ -22,16 +22,16 @@ limit:50
 - limit：可选，最大行数，默认 100
 
 ## 正例
-logq#l1:./logs/aip.log
+logq#l1:./logs/lep.log
 level:error
 limit:20
 
-logq#l2:./logs/aip.log
+logq#l2:./logs/lep.log
 keyword:timeout
 
 ## 反例
 logq#l3:./none.log（返回 42）
-logq#l4:./logs/aip.log
+logq#l4:./logs/lep.log
 limit:abc（非法，返回 43）
 
 ## 回执样例

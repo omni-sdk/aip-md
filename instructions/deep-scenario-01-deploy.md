@@ -6,7 +6,7 @@
 
 ## 一、原始需求（用户自然语言）
 
-"把 aip_ws 编译出来，配置改成监听 8081，启动它，确认能访问，然后告诉我。"
+"把 lep_ws 编译出来，配置改成监听 8081，启动它，确认能访问，然后告诉我。"
 
 ---
 
@@ -63,8 +63,8 @@ Ds7Kp2
 
 指令：
 ```
-execute#b1:go build -o aip_ws.exe ./server/aip_ws.go
-cwd:./aip
+execute#b1:go build -o lep_ws.exe ./server/lep_ws.go
+cwd:./lep
 timeout:180s
 ```
 
@@ -81,8 +81,8 @@ timeout:180s
 
 指令：
 ```
-execute#b2:./aip_ws.exe
-cwd:./aip
+execute#b2:./lep_ws.exe
+cwd:./lep
 async:true
 ```
 

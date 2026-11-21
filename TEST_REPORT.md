@@ -1,6 +1,6 @@
 # LEP 测试报告（摘要）
 
-本文件同步自 LEP 引擎仓库（./aip）的 TEST_REPORT.md，以引擎仓库为唯一权威基准。
+本文件同步自 LEP 引擎仓库（./lep）的 TEST_REPORT.md，以引擎仓库为唯一权威基准。
 本仓库不重复维护明细用例表，仅保留摘要与结论；明细请查阅引擎仓库 TEST_REPORT.md 与 TEXT_OPS_FULL_TEST.md。
 
 ---

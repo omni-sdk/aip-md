@@ -16,7 +16,7 @@ Prompt Guide: Copy the content of [PROMPT.md](./PROMPT.md) into your LLM's syste
 
 Test baseline follows the LEP engine repository TEST_REPORT.md (current v1.4.1 report: 1538 cases, 1461 passed, 17 failed, 98.9% pass rate). Summary synced in [TEST_REPORT.md](./TEST_REPORT.md).
 
-Note: this repository currently publishes the protocol specification and documentation only. The LEP engine (aip-go) has been under continuous development for dozens of iterations and is planned to be open-sourced in July 2027. For integration or trial needs before that, please contact the author at joe_sen@yeah.net.
+Note: this repository currently publishes the protocol specification and documentation only. The LEP engine (lep-go) has been under continuous development for dozens of iterations and is planned to be open-sourced in July 2027. For integration or trial needs before that, please contact the author at joe_sen@yeah.net.
 
 ---
 
@@ -285,7 +285,7 @@ payload:{"name":"test"}
 
 ● Extended Tools
 
-LEP ecosystem includes independently maintained Go tools for extended capabilities. See [LEP Tools](../aip-tools/README.md) for local tools such as browser automation, crypto data, weather, news, paper search, wiki, etc. External tools are indexed in [LEP Tools Extend](../aip-tools/README-extend.md), including dbkit, mailkit, mqtt-kit, office-kit, serial-kit, syskit, tcp-scan, and more.
+LEP ecosystem includes independently maintained Go tools for extended capabilities. See [LEP Tools](../lep-tools/README.md) for local tools such as browser automation, crypto data, weather, news, paper search, wiki, etc. External tools are indexed in [LEP Tools Extend](../lep-tools/README-extend.md), including dbkit, mailkit, mqtt-kit, office-kit, serial-kit, syskit, tcp-scan, and more.
 
 ---
 

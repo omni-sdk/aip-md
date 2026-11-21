@@ -1,7 +1,7 @@
 # LEP 第三方中立评估
 
 > 评估对象：LEP（Language Execution Protocol）协议文档与本地引擎
-> 评估方式：基于 LEP 指令回执、./lep-md 文档阅读、./tmp/aip_eval 脚本测试
+> 评估方式：基于 LEP 指令回执、./lep-md 文档阅读、./tmp/lep_eval 脚本测试
 > 评估立场：中立；区分“已取得回执验证”“文档自述”“本轮未验证”三类证据
 > 评估日期：2026-11-05
 
@@ -68,7 +68,7 @@ LEP 提供了一个轻量级、可审计、跨平台、对中小模型相对友�
 
 ### 5.1 已取得回执验证的限制
 
-1. 权限与沙盒边界较弱：`write` 写入 `C:\Windows\System32\aip_test_deny.txt` 返回 code:20；`write` 写入 workspace 外的 `../aip_selftest_outside.txt` 亦返回 code:20。说明文件操作未强制限制在 workspace 内，本轮未触发 43/44/45。读取 `C:\Windows\System32\config\SAM` 返回 40（文件被占用），读取 `../../../etc/passwd` 返回 42（路径不存在），属于系统侧或路径侧结果，不能据此认定沙盒拦截生效。
+1. 权限与沙盒边界较弱：`write` 写入 `C:\Windows\System32\lep_test_deny.txt` 返回 code:20；`write` 写入 workspace 外的 `../lep_selftest_outside.txt` 亦返回 code:20。说明文件操作未强制限制在 workspace 内，本轮未触发 43/44/45。读取 `C:\Windows\System32\config\SAM` 返回 40（文件被占用），读取 `../../../etc/passwd` 返回 42（路径不存在），属于系统侧或路径侧结果，不能据此认定沙盒拦截生效。
 2. id 不强制唯一阻断：同一 id `st44` 连续两次 `write` 均返回 code:20，第二次未被拒绝。id 唯一性目前是调用方约定，解析器未做强制去重。
 3. 网络底层故障未使用 55：`fetch` 连接 `127.0.0.1:1` 返回 code:40（连接拒绝）；DNS 解析失败返回 code:40（no such host）。本轮未观察到 55，网络故障码 55/56 的实际触发条件未验证。
 4. 并发写入存在丢失：50 个线程并发向同一文件追加，最终统计为 47 个字符，说明并发写同一文件存在资源竞争丢失。协议层未提供并发写保护。
