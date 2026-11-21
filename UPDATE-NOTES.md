@@ -16,7 +16,7 @@
 ### 三、README 增加入口
 
 - USE-LEP.md 入口。
-- 多语言引擎链接：aip-nodejs、aip-python、aip-cpp、aip-java，源码托管于 AtomGit omni-kit。
+- 多语言引擎链接：lep-nodejs、lep-python、lep-cpp、lep-java，源码托管于 AtomGit omni-kit。
 
 ### 四、ASSESSMENT 结论清理
 
@@ -70,7 +70,7 @@ README.md 与 PROMPT.md 的显眼位置已加入三条能力边界摘要，让�
 
 ---
 
-以上变更全部位于 ./lep-md，未触碰 ./aip 引擎仓库。所有新增指令与设备命名空间均为设计阶段，未实现。
+以上变更全部位于 ./lep-md，未触碰 ./lep 引擎仓库。所有新增指令与设备命名空间均为设计阶段，未实现。
 ## 2026-11-01 补充
 
 ### 新旧指令分隔标注

@@ -932,7 +932,7 @@ hash#id:path
 [algo:xxx]
 [recurse:true]
 ### 示例
-hash#h1:./aip_ws.exe
+hash#h1:./lep_ws.exe
 hash#h2:./src
 algo:md5
 recurse:true
@@ -1024,10 +1024,10 @@ logq#id:path
 [range:start,end]
 [limit:N]
 ### 示例
-logq#l1:./logs/aip.log
+logq#l1:./logs/lep.log
 level:error
 limit:20
-logq#l2:./logs/aip.log
+logq#l2:./logs/lep.log
 keyword:timeout
 
 ## 进程观测与终止
