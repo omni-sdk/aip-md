@@ -1,7 +1,7 @@
 # LEP 第三方中立评估
 
 > 评估对象：LEP（Language Execution Protocol）协议文档与本地引擎
-> 评估方式：基于 LEP 指令回执、./aip-md 文档阅读、./tmp/aip_eval 脚本测试
+> 评估方式：基于 LEP 指令回执、./lep-md 文档阅读、./tmp/aip_eval 脚本测试
 > 评估立场：中立；区分“已取得回执验证”“文档自述”“本轮未验证”三类证据
 > 评估日期：2026-11-05
 

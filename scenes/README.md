@@ -56,7 +56,7 @@
 
 | 场景文件 | 覆盖内容 |
 |---------|---------|
-| scene-aip-as-script.md | 指令即脚本，脚本即文档：可执行文档范式 |
+| scene-lep-as-script.md | 指令即脚本，脚本即文档：可执行文档范式 |
 | scene-human-ai-draft.md | 人写草稿，AI 补全，共同编辑 |
 | scene-replay-audit.md | 每一次操作都可回放、可追溯、可审计 |
 | scene-offline-field.md | 无网络、无云端、无 API 的离线部署 |
