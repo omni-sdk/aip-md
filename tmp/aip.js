@@ -1,12 +1,12 @@
 /**
- * 极简 AIP 解析器
+ * 极简 LEP 解析器
  * 支持：单行指令 command#id:主参数
  *       多行哨兵 command#id@sentry: ... sentry
  *       单行参数 key:value
  *       多行参数 key@sentry: ... sentry
  * 仅依赖标准库，用于与 JSON 解析器做代码量对照
  */
-function parseAIP(text) {
+function parseLEP(text) {
   const lines = text.split(/\r?\n/);
   const commands = [];
   let i = 0;
@@ -80,4 +80,4 @@ function parseAIP(text) {
   return commands;
 }
 
-module.exports = { parseAIP };
+module.exports = { parseLEP };

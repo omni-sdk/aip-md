@@ -21,7 +21,7 @@ data:./project/
 make#c2:./project/README.md
 text@t2:
 # My Project
-This is a new project created by AIP.
+This is a new project created by LEP.
 t2
 ```
 
@@ -46,7 +46,7 @@ code:20
 text:success
 data@t3:
 # My Project
-This is a new project created by AIP.
+This is a new project created by LEP.
 t3
 ```
 
@@ -72,7 +72,7 @@ data:README.md
 ```atp
 append#a1:./project/README.md
 text@t4:
-Appended line by AIP.
+Appended line by LEP.
 t4
 ```
 

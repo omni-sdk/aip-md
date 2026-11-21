@@ -1,4 +1,4 @@
-# AIP - Agent Interaction Protocol
+# LEP - Language Execution Protocol
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -10,45 +10,45 @@ The Universal Language for AI-OS Interaction.
 
 It only takes a few minutes to learn how to let AI generate instructions to operate systems and control devices.
 
-AIP is designed for AI Agent development, LLM tool calling, AI workflow orchestration, cross-platform automation, IoT device command control, remote server management, teaching scenarios, and more.
+LEP is designed for AI Agent development, LLM tool calling, AI workflow orchestration, cross-platform automation, IoT device command control, remote server management, teaching scenarios, and more.
 
-Prompt Guide: Copy the content of [PROMPT.md](./PROMPT.md) into your LLM's system prompt, and the AI will learn to generate AIP instructions.
+Prompt Guide: Copy the content of [PROMPT.md](./PROMPT.md) into your LLM's system prompt, and the AI will learn to generate LEP instructions.
 
-Test baseline follows the AIP engine repository TEST_REPORT.md (current v1.4.1 report: 1538 cases, 1461 passed, 17 failed, 98.9% pass rate). Summary synced in [TEST_REPORT.md](./TEST_REPORT.md).
+Test baseline follows the LEP engine repository TEST_REPORT.md (current v1.4.1 report: 1538 cases, 1461 passed, 17 failed, 98.9% pass rate). Summary synced in [TEST_REPORT.md](./TEST_REPORT.md).
 
-Note: this repository currently publishes the protocol specification and documentation only. The AIP engine (aip-go) has been under continuous development for dozens of iterations and is planned to be open-sourced in July 2027. For integration or trial needs before that, please contact the author at joe_sen@yeah.net.
+Note: this repository currently publishes the protocol specification and documentation only. The LEP engine (aip-go) has been under continuous development for dozens of iterations and is planned to be open-sourced in July 2027. For integration or trial needs before that, please contact the author at joe_sen@yeah.net.
 
 ---
 
-● What is AIP?
+● What is LEP?
 
-AIP (Agent Interaction Protocol) is an operating instruction protocol designed to provide a unified syntax for AI, humans, and devices. It defines a simple instruction format that allows different ends to interact with operating systems in the same way.
+LEP (Language Execution Protocol) is an operating instruction protocol designed to provide a unified syntax for AI, humans, and devices. It defines a simple instruction format that allows different ends to interact with operating systems in the same way.
 
-**What scenarios is AIP suitable for?**
+**What scenarios is LEP suitable for?**
 
 ```
 Scenario: AI operating personal computers
-Note: AI generates AIP instructions to create files and execute commands
+Note: AI generates LEP instructions to create files and execute commands
 Example: make#c1:./photos/  →  precise directory creation
 
 Scenario: Automating personal repetitive tasks
-Note: Write a series of operations as AIP instruction files for repeatable execution
+Note: Write a series of operations as LEP instruction files for repeatable execution
 Example: run#r1:./daily_backup.cmd  →  one command for batch operations
 
 Scenario: Developer project initialization
-Note: Use AIP instruction files to define project scaffolding
+Note: Use LEP instruction files to define project scaffolding
 Example: One instruction file creates the complete directory structure
 
 Scenario: Cross-platform operations
-Note: AIP instruction format is unified, platform automatically selects Linux PTY or Windows BAT
+Note: LEP instruction format is unified, platform automatically selects Linux PTY or Windows BAT
 Note: Command syntax must be written according to the platform
 
 Scenario: IoT device control
-Note: After implementing the AIP engine on the device, control via unified instruction format
+Note: After implementing the LEP engine on the device, control via unified instruction format
 Example: light#t1:ON  →  turn on light
 
 Scenario: Industrial machinery control
-Note: Use AIP instruction layer over serial/ethernet instead of proprietary PLC protocols
+Note: Use LEP instruction layer over serial/ethernet instead of proprietary PLC protocols
 Example: conveyor#c1:START speed:50
 
 Scenario: AI tool calling
@@ -56,7 +56,7 @@ Note: Provide a unified instruction generation format for large models
 Example: execute#t1:echo hi  →  plain text, no JSON escaping needed
 
 Scenario: Remote device management
-Note: Manage remote servers via AIP's SSH/FTP instructions
+Note: Manage remote servers via LEP's SSH/FTP instructions
 Example: ssh#s1: (host:192.168.0.100 user:admin) then ssh#s1:session_id (cmd:systemctl restart nginx)
 ```
 
@@ -64,9 +64,9 @@ Example: ssh#s1: (host:192.168.0.100 user:admin) then ssh#s1:session_id (cmd:sys
 
 ● AI-Level Comparison
 
-AIP's plain-text design is more friendly for AI generation, fundamentally different from JSON formats.
+LEP's plain-text design is more friendly for AI generation, fundamentally different from JSON formats.
 
-| Dimension | AIP | JSON Function Calling |
+| Dimension | LEP | JSON Function Calling |
 |----------|-----|----------------------|
 | **AI Generation** | Direct text output, no escaping | Requires JSON escaping (quotes, newlines, backslashes) |
 | **Escape Handling** | Not needed (plain text + sentry sentry) | Needs nested quote and special character handling |
@@ -79,7 +79,7 @@ AIP's plain-text design is more friendly for AI generation, fundamentally differ
 **Token usage comparison:**
 
 ```
-# AIP (24 characters)
+# LEP (24 characters)
 execute#t1:echo hi
 
 # JSON Function Calling (96 characters)
@@ -90,24 +90,24 @@ execute#t1:echo hi
 
 ```
 Party 1 — AI generates:     execute#t1:echo hi
-Party 2 — AIP Engine:       validates syntax + id uniqueness + sentry boundaries
+Party 2 — LEP Engine:       validates syntax + id uniqueness + sentry boundaries
 Party 3 — OS/Device:        executes and returns code:20 or error
 ```
 
 ---
 
-● Where does AIP run?
+● Where does LEP run?
 
-AIP sits in the middleware protocol layer between AI and OS/hardware.
+LEP sits in the middleware protocol layer between AI and OS/hardware.
 
 ```
 ┌─────────────────────────────────────────────┐
 │  AI Layer                                    │
-│  Generates AIP instruction text              │
+│  Generates LEP instruction text              │
 └──────────────────┬──────────────────────────┘
                    │ WebSocket / HTTP / Stdio
 ┌──────────────────▼──────────────────────────┐
-│  AIP Engine Layer                            │
+│  LEP Engine Layer                            │
 │  Instruction parsing, registry, scheduling   │
 │  Cross-platform: Linux PTY / Windows BAT     │
 └──────────────────┬──────────────────────────┘
@@ -130,7 +130,7 @@ AIP sits in the middleware protocol layer between AI and OS/hardware.
 
 | Solution | Syntax | Cross-Platform | Multi-line | Tx Tracking | Permission Isolation | AI Friendly | Extensible |
 |------|------|:------:|:----:|:--------:|:--------:|:-------:|:------:|
-| **AIP** | `execute#t1:echo hi` | ✅ | ✅ Sentry | ✅ id | ✅ workspace | ✅ Plain Text | ✅ Hotplug |
+| **LEP** | `execute#t1:echo hi` | ✅ | ✅ Sentry | ✅ id | ✅ workspace | ✅ Plain Text | ✅ Hotplug |
 | Function Calling | Nested JSON | ❌ | ❌ | ❌ | ❌ | ❌ JSON Escape | ❌ |
 | Shell Scripts | bash/bat syntax | ❌ | ✅ | ❌ | ❌ | ❌ Complex | ❌ |
 | Ansible | YAML playbook | ✅ | ✅ | ❌ | ❌ | ❌ YAML Verbose | ✅ |
@@ -210,13 +210,13 @@ to ensure instruction integrity.
 | task | Task management |
 | when | Conditional trigger execution |
 | fetch | Access network APIs, web pages, download files |
-| run | Run AIP instruction file |
+| run | Run LEP instruction file |
 | say | Message display (output content to user) |
 | config | View/modify runtime configuration |
 | workspace | View/modify workspace path |
 
 | help | Get help document |
-| version | Get AIP version |
+| version | Get LEP version |
 
 > Any command supports `command#id?` to query its built-in usage, e.g. `make#q1?`, `fetch#q2?`. Returns the command's parameter description and examples; commands without built-in meta return a fallback hint, unknown commands return 41.
 
@@ -231,7 +231,7 @@ make#c1:./project/
 make#c2:./project/README.md
 text@t2:
 # My Project
-This is a new project created by AIP.
+This is a new project created by LEP.
 t2
 read#r1:./project/README.md
 ```
@@ -285,7 +285,7 @@ payload:{"name":"test"}
 
 ● Extended Tools
 
-AIP ecosystem includes independently maintained Go tools for extended capabilities. See [AIP Tools](../aip-tools/README.md) for local tools such as browser automation, crypto data, weather, news, paper search, wiki, etc. External tools are indexed in [AIP Tools Extend](../aip-tools/README-extend.md), including dbkit, mailkit, mqtt-kit, office-kit, serial-kit, syskit, tcp-scan, and more.
+LEP ecosystem includes independently maintained Go tools for extended capabilities. See [LEP Tools](../aip-tools/README.md) for local tools such as browser automation, crypto data, weather, news, paper search, wiki, etc. External tools are indexed in [LEP Tools Extend](../aip-tools/README-extend.md), including dbkit, mailkit, mqtt-kit, office-kit, serial-kit, syskit, tcp-scan, and more.
 
 ---
 

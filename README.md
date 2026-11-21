@@ -1,4 +1,4 @@
-# AIP - Agent Interaction Protocol
+# LEP - Language Execution Protocol
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -6,25 +6,25 @@ The Universal Language for AI-OS Interaction.
 
 [English Document](./README_EN.md)
 
-> **能力边界（设计宪法）**：AIP 不是 ETL 工具，不承担数据库写入；不是批量编排工具，不承担上千文件的循环与并发；不是脚本语言，不引入循环、变量、表达式。场景无限，指令有限——新场景优先落到设备命名空间与场景配方，核心指令集封顶约 50 条。详见 [BOUNDARIES.md](./BOUNDARIES.md)。
+> **能力边界（设计宪法）**：LEP 不是 ETL 工具，不承担数据库写入；不是批量编排工具，不承担上千文件的循环与并发；不是脚本语言，不引入循环、变量、表达式。场景无限，指令有限——新场景优先落到设备命名空间与场景配方，核心指令集封顶约 50 条。详见 [BOUNDARIES.md](./BOUNDARIES.md)。
 
 ---
 
 你只需要几分钟就学会让 AI 生成指令来操作系统、控制设备。
 
-AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平台自动化操作、IoT 设备指令控制、远程服务器管理、教学场景等。
+LEP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平台自动化操作、IoT 设备指令控制、远程服务器管理、教学场景等。
 
-▶ 想让模型立刻上手: [USE-AIP.md](./USE-AIP.md) —— 一份让 LLM 读完就想用的 AIP 入门文档
+▶ 想让模型立刻上手: [USE-LEP.md](./USE-LEP.md) —— 一份让 LLM 读完就想用的 LEP 入门文档
 
-直接使用提示词: 将 [PROMPT.md](./PROMPT.md) 的内容复制到大模型的系统提示中，AI 即可学会生成 AIP 指令。
+直接使用提示词: 将 [PROMPT.md](./PROMPT.md) 的内容复制到大模型的系统提示中，AI 即可学会生成 LEP 指令。
 
-测试基线以 AIP 引擎仓库 TEST_REPORT.md 为准（当前 v1.4.1 报告：1538 项用例，1461 通过、17 失败，通过率 98.9%），本文档同步摘要见 [TEST_REPORT.md](./TEST_REPORT.md)。
+测试基线以 LEP 引擎仓库 TEST_REPORT.md 为准（当前 v1.4.1 报告：1538 项用例，1461 通过、17 失败，通过率 98.9%），本文档同步摘要见 [TEST_REPORT.md](./TEST_REPORT.md)。
 
 ▶ 多语言引擎（可运行）: [aip-nodejs](./aip-nodejs) · [aip-python](./aip-python) · [aip-cpp](./aip-cpp) · [aip-java](./aip-java) —— 均与 Go 核心对齐，源码托管于 [AtomGit omni-kit](https://atomgit.com/omni-kit)
 
-说明：本仓库当前仅公开协议规范与文档。AIP 引擎（aip-go）已持续开发迭代数十个版本，计划于 2027 年 7 月正式开放引擎代码；在此之前，可直接使用上述多语言实现跑通指令，或通过邮箱 joe_sen@yeah.net 联系作者。
+说明：本仓库当前仅公开协议规范与文档。LEP 引擎（aip-go）已持续开发迭代数十个版本，计划于 2027 年 7 月正式开放引擎代码；在此之前，可直接使用上述多语言实现跑通指令，或通过邮箱 joe_sen@yeah.net 联系作者。
 
-▶ 模型兼容性: [DeepSeek 14B 级及以上模型配合完整 AIP 说明可稳定生成正确指令并驱动智能家电，详见 MODEL_COMPATIBILITY.md](./MODEL_COMPATIBILITY.md)
+▶ 模型兼容性: [DeepSeek 14B 级及以上模型配合完整 LEP 说明可稳定生成正确指令并驱动智能家电，详见 MODEL_COMPATIBILITY.md](./MODEL_COMPATIBILITY.md)
 
 ---
 
@@ -34,9 +34,9 @@ AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平�
 
 ---
 
-● AIP 是怎么形成的？
+● LEP 是怎么形成的？
 
-AIP 不是凭空设计出来的，它的诞生源于一个朴素的观察和长期的探索。
+LEP 不是凭空设计出来的，它的诞生源于一个朴素的观察和长期的探索。
 
 **起点：对 Function Calling 的反思**
 
@@ -67,31 +67,31 @@ AIP 不是凭空设计出来的，它的诞生源于一个朴素的观察和长�
 
 **与国家标准的契合**
 
-本项目的设计思想与正在推进的国家标准 **GB/Z 185-2026《人工智能 智能体互联》**系列标准（特别是第 7 部分"智能体工具调用"）不谋而合。AIP 所倡导的纯文本交互、多智能体指令规范、跨平台统一调度等理念，与该标准的目标高度一致。
+本项目的设计思想与正在推进的国家标准 **GB/Z 185-2026《人工智能 智能体互联》**系列标准（特别是第 7 部分"智能体工具调用"）不谋而合。LEP 所倡导的纯文本交互、多智能体指令规范、跨平台统一调度等理念，与该标准的目标高度一致。
 
-作为一项开源社区驱动的协议，AIP 可以作为 GB/Z 185-2026 在工具调用与自动化操作层面的一种**轻量级、纯文本化的社区实现参考**，为开发者提供从理论到实践的快速落地路径。
+作为一项开源社区驱动的协议，LEP 可以作为 GB/Z 185-2026 在工具调用与自动化操作层面的一种**轻量级、纯文本化的社区实现参考**，为开发者提供从理论到实践的快速落地路径。
 
-经过数十个版本的迭代打磨，AIP 最终形成了现在的形态：**纯文本、单行优先、sentry 哨兵边界、id 事务追踪**。它不是凭空想象，而是从真实痛点出发，吸收多种技术精华，专为 LLM 生成而生的操作指令协议。
+经过数十个版本的迭代打磨，LEP 最终形成了现在的形态：**纯文本、单行优先、sentry 哨兵边界、id 事务追踪**。它不是凭空想象，而是从真实痛点出发，吸收多种技术精华，专为 LLM 生成而生的操作指令协议。
 
 ---
 
-● 什么是 AIP？
+● 什么是 LEP？
 
-AIP (Agent Interaction Protocol) 是一套操作指令协议，旨在为 AI、人和设备提供一套统一的操作语法。它定义了一套简洁的指令格式，让不同端之间可以通过相同的方式与操作系统交互。
+LEP (Language Execution Protocol) 是一套操作指令协议，旨在为 AI、人和设备提供一套统一的操作语法。它定义了一套简洁的指令格式，让不同端之间可以通过相同的方式与操作系统交互。
 
-**AIP 适合哪些典型场景？**
+**LEP 适合哪些典型场景？**
 
 ```
 场景: AI 操作个人电脑
-说明: AI 通过生成 AIP 指令来创建文件、执行命令，替代模糊的自然语言描述
+说明: AI 通过生成 LEP 指令来创建文件、执行命令，替代模糊的自然语言描述
 示例: make#c1:./photos/  →  精确创建目录
 
 场景: IoT 与工业设备控制
-说明: 设备端实现 AIP 引擎后，可通过统一指令格式控制，替代私有 PLC 协议
+说明: 设备端实现 LEP 引擎后，可通过统一指令格式控制，替代私有 PLC 协议
 示例: light#t1:ON  →  开灯
 
 场景: 远程设备管理
-说明: 通过 AIP 的 SSH/FTP 指令管理远程服务器
+说明: 通过 LEP 的 SSH/FTP 指令管理远程服务器
 示例: ssh#s1:
 host:192.168.0.100
 user:admin
@@ -104,18 +104,18 @@ cmd:systemctl restart nginx
 
 ---
 
-● AIP 运行在哪个环节？
+● LEP 运行在哪个环节？
 
-AIP 位于 AI 与操作系统/硬件之间的中间协议层。
+LEP 位于 AI 与操作系统/硬件之间的中间协议层。
 
 ```
 ┌─────────────────────────────────────────────┐
 │  AI 层                                       │
-│  生成 AIP 指令文本                           │
+│  生成 LEP 指令文本                           │
 └──────────────────┬──────────────────────────┘
                    │ WebSocket / HTTP / 标准输入
 ┌──────────────────▼──────────────────────────┐
-│  AIP 引擎层                                   │
+│  LEP 引擎层                                   │
 │  指令解析、注册、执行调度                     │
 │  跨平台: Linux PTY / Windows BAT             │
 └──────────────────┬──────────────────────────┘
@@ -135,23 +135,23 @@ AIP 位于 AI 与操作系统/硬件之间的中间协议层。
 
 ---
 
-## LLM 接入 AIP：完整交互流程
+## LLM 接入 LEP：完整交互流程
 
-![LLM 与 AIP 交互流程图](./assets/user_llm_aip.png)
+![LLM 与 LEP 交互流程图](./assets/user_llm_aip.png)
 
-上图是用户、LLM、AIP 引擎三方协作的泳道图。以下文字与图中每一环节严格对应。
+上图是用户、LLM、LEP 引擎三方协作的泳道图。以下文字与图中每一环节严格对应。
 
 ### 一个必须先讲清楚的前提
 
-**LLM 的职责只有一个：把完整、合法的 AIP 指令文本交给解析器。剩下的全部由解析器自动完成。**
+**LLM 的职责只有一个：把完整、合法的 LEP 指令文本交给解析器。剩下的全部由解析器自动完成。**
 
-这是 AIP 与其他工具调用方案最本质的区别，也是最容易被误解的一点。
+这是 LEP 与其他工具调用方案最本质的区别，也是最容易被误解的一点。
 
 很多方案要求模型参与执行过程：先返回一个结构化调用请求，等平台路由，再拿结果拼下一轮请求，中间还要处理各种回调与状态同步。模型被迫理解执行细节，任何一环出错都要重新协商。
 
-AIP 不需要这些。
+LEP 不需要这些。
 
-LLM 生成的内容只要是完整的 AIP 指令，直接交给 AIP 解析器即可。解析、语法校验、id 唯一性检查、sentry 边界校验、参数合法性检查、指令分发、实际执行、结果封装、回执生成——这一整条链路全部由解析器自动完成。模型不需要知道指令是怎么被解析的，不需要知道底层调用的是系统 API 还是设备协议，不需要参与任何中间环节。
+LLM 生成的内容只要是完整的 LEP 指令，直接交给 LEP 解析器即可。解析、语法校验、id 唯一性检查、sentry 边界校验、参数合法性检查、指令分发、实际执行、结果封装、回执生成——这一整条链路全部由解析器自动完成。模型不需要知道指令是怎么被解析的，不需要知道底层调用的是系统 API 还是设备协议，不需要参与任何中间环节。
 
 对模型来说，这件事被简化成了两句话：
 
@@ -177,18 +177,18 @@ LLM 生成的内容只要是完整的 AIP 指令，直接交给 AIP 解析器即
 用户用自然语言描述目标任务，例如"把 logs 目录下 7 天前的日志打包备份"。
 
 **② LLM 内部：拆解并生成指令**
-LLM 将需求拆解为有序的原子子任务，逐条生成符合 AIP 语法的指令，格式为 `command#id:主参数`，多行内容用 sentry 哨兵包裹。此步位于 LLM 泳道内，属于自循环，可反复推敲直到指令合法完整。
+LLM 将需求拆解为有序的原子子任务，逐条生成符合 LEP 语法的指令，格式为 `command#id:主参数`，多行内容用 sentry 哨兵包裹。此步位于 LLM 泳道内，属于自循环，可反复推敲直到指令合法完整。
 
-**③ LLM → AIP：发送 AIP 指令（图中实线向下）**
-LLM 生成指令发送至 AIP 引擎。可单条发送，也可在同一轮输出多条无依赖的原子指令，由引擎串行执行。
+**③ LLM → LEP：发送 LEP 指令（图中实线向下）**
+LLM 生成指令发送至 LEP 引擎。可单条发送，也可在同一轮输出多条无依赖的原子指令，由引擎串行执行。
 
-**④ AIP 内部：预检与执行**
+**④ LEP 内部：预检与执行**
 引擎对每条指令依次完成语法解析、id 唯一性校验、sentry 边界校验、白名单校验、参数范围与权限校验，全部通过后执行实际操作（文件、命令、网络等）。
 
-**⑤ AIP → LLM：返回执行回执（图中实线向上）**
-引擎以 AIP 数据格式返回结构化结果，固定字段 `cmd / id / code / text / data`。code 为两位数字符串状态码，LLM 据此判断成功或失败。
+**⑤ LEP → LLM：返回执行回执（图中实线向上）**
+引擎以 LEP 数据格式返回结构化结果，固定字段 `cmd / id / code / text / data`。code 为两位数字符串状态码，LLM 据此判断成功或失败。
 
-**⑥ AIP → LLM：推送 status 实时状态（图中虚线向上）**
+**⑥ LEP → LLM：推送 status 实时状态（图中虚线向上）**
 引擎在执行过程中会把指令的生命周期事件实时推送给 LLM，与最终回执走两条独立通道。虚线代表过程状态，实线代表执行结果，两者不要混淆。完整事件字段与状态枚举见 API.md。
 
 **⑦ LLM 内部：评估与决策**
@@ -209,11 +209,11 @@ LLM 根据 code 与 text 判断下一步：
 
 ● 与市面上各种方案的对比
 
-AIP 的纯文本设计对 AI 生成更友好。下表从语法、跨平台、多行、事务追踪、权限隔离、AI 友好、扩展性七个维度，横向对比 AIP 与常见方案。
+LEP 的纯文本设计对 AI 生成更友好。下表从语法、跨平台、多行、事务追踪、权限隔离、AI 友好、扩展性七个维度，横向对比 LEP 与常见方案。
 
 | 方案 | 语法 | 跨平台 | 多行 | 事务追踪 | 权限隔离 | AI 友好 | 扩展性 |
 |------|------|:------:|:----:|:--------:|:--------:|:-------:|:------:|
-| **AIP** | `execute#t1:echo hi` | ✅ | ✅ 哨兵 | ✅ id | ✅ workspace | ✅ 纯文本，无需转义 | ✅ 热插拔 |
+| **LEP** | `execute#t1:echo hi` | ✅ | ✅ 哨兵 | ✅ id | ✅ workspace | ✅ 纯文本，无需转义 | ✅ 热插拔 |
 | Function Calling | JSON 嵌套调用 | ❌ | ❌ | ❌ | ❌ | ❌ 需 JSON 转义 | ❌ |
 | Shell 脚本 | bash / bat 语法 | ❌ | ✅ | ❌ | ❌ | ❌ 语法复杂 | ❌ |
 | Ansible | YAML playbook | ✅ | ✅ | ❌ | ❌ | ❌ YAML 繁琐 | ✅ |
@@ -221,11 +221,11 @@ AIP 的纯文本设计对 AI 生成更友好。下表从语法、跨平台、多
 | REST API | HTTP + JSON | ❌ | ❌ | ❌ | ❌ | ❌ 需独立定义 | ❌ |
 | gRPC | Protobuf | ❌ | ❌ | ❌ | ❌ | ❌ 编译依赖 | ❌ |
 
-以最常用的 `echo hi` 为例，AIP 写作 `execute#t1:echo hi`（24 字符），JSON Function Calling 则需 `{"tool":"execute","id":"t1","parameters":{"command":"echo hi"}}`（96 字符）。AIP 无需转义、无嵌套括号，token 消耗更少，边界由 id + sentry 双重保障。
+以最常用的 `echo hi` 为例，LEP 写作 `execute#t1:echo hi`（24 字符），JSON Function Calling 则需 `{"tool":"execute","id":"t1","parameters":{"command":"echo hi"}}`（96 字符）。LEP 无需转义、无嵌套括号，token 消耗更少，边界由 id + sentry 双重保障。
 
 ---
 
-● AIP 的核心：指令语法规则
+● LEP 的核心：指令语法规则
 
 ### 指令规则
 
@@ -296,13 +296,13 @@ sentry 值作为哨兵内容边界标识，长度 6~32 位，由随机字母、�
 | task | 任务管理 |
 | when | 条件触发执行 |
 | fetch | 访问网络接口、网页、下载文件 |
-| run | 运行 AIP 指令文件 |
+| run | 运行 LEP 指令文件 |
 | say | 消息展示（向用户输出内容） |
 | config | 查看/修改运行时配置 |
 | workspace | 查看/修改工作区路径 |
 
 | help | 获取帮助文档 |
-| version | 获取 AIP 版本 |
+| version | 获取 LEP 版本 |
 
 ---
 
@@ -341,7 +341,7 @@ make#c1:./project/
 make#c2:./project/README.md
 text@t2:
 # My Project
-This is a new project created by AIP.
+This is a new project created by LEP.
 t2
 read#r1:./project/README.md
 ```
@@ -393,7 +393,7 @@ payload:{"name":"test"}
 
 ---
 
-▶ 常见问题: [AIP 是什么？](./questions/question-what-is-atp.md) · [为什么不用 JSON？](./questions/question-why-not-json.md) · [如何开始使用？](./questions/question-how-to-use.md) · [如何跨平台？](./questions/question-cross-platform.md) · [如何保证安全？](./questions/question-security.md) · [与其他方案对比](./questions/question-vs-other.md) · [如何扩展？](./questions/question-extend.md) · [实际用途？](./questions/question-practical.md) · [更多...](./questions/)
+▶ 常见问题: [LEP 是什么？](./questions/question-what-is-atp.md) · [为什么不用 JSON？](./questions/question-why-not-json.md) · [如何开始使用？](./questions/question-how-to-use.md) · [如何跨平台？](./questions/question-cross-platform.md) · [如何保证安全？](./questions/question-security.md) · [与其他方案对比](./questions/question-vs-other.md) · [如何扩展？](./questions/question-extend.md) · [实际用途？](./questions/question-practical.md) · [更多...](./questions/)
 
 ---
 
