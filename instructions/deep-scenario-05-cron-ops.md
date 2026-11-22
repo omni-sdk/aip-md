@@ -46,7 +46,7 @@ name:daily-check
 两条路：
 ```
 process#p1:find
-name:lep_ws
+name:aip_ws
 ```
 或
 ```
@@ -67,12 +67,12 @@ mode:tcp
 
 ```
 process#p2:kill
-name:lep_ws
+name:aip_ws
 ```
 再
 ```
-execute#b1:./lep_ws.exe
-cwd:./lep
+execute#b1:./aip_ws.exe
+cwd:./aip
 async:true
 ```
 
@@ -88,9 +88,9 @@ async:true
 
 推演：
 - schedule 每天触发一次，计数要在多次触发之间保持。
-- LEP 没有跨指令的状态存储。task 指令能存任务状态，但是人工管理用的，不适合自动计数。
+- AIP 没有跨指令的状态存储。task 指令能存任务状态，但是人工管理用的，不适合自动计数。
 - 折中：计数写文件。execute 读文件+1 写回，或 struct 读 json 计数+set 写回。可行但笨。
-- 结论：连续失败计数需要状态，LEP 无状态原语。只能靠文件。这是可接受的笨办法，但要在文档写明。
+- 结论：连续失败计数需要状态，AIP 无状态原语。只能靠文件。这是可接受的笨办法，但要在文档写明。
 
 ### 任务 5：通知与告警
 

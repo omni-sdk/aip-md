@@ -6,7 +6,7 @@
 
 ## 一、原始需求
 
-"lep_ws 这两天响应变慢了，帮我看看怎么回事。"
+"aip_ws 这两天响应变慢了，帮我看看怎么回事。"
 
 ---
 
@@ -25,7 +25,7 @@
 ### 任务 1：看错误日志
 
 ```
-logq#l1:./logs/lep.log
+logq#l1:./logs/aip.log
 level:error
 limit:50
 ```
@@ -56,7 +56,7 @@ sysinfo#i2:mem
 
 ```
 process#p1:find
-name:lep_ws
+name:aip_ws
 ```
 
 推演：

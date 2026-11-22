@@ -6,7 +6,7 @@
 
 ## 一、原始需求（用户自然语言）
 
-"把 lep_ws 编译出来，配置改成监听 8081，启动它，确认能访问，然后告诉我。"
+"把 aip_ws 编译出来，配置改成监听 8081，启动它，确认能访问，然后告诉我。"
 
 ---
 
@@ -63,15 +63,15 @@ Ds7Kp2
 
 指令：
 ```
-execute#b1:go build -o lep_ws.exe ./server/lep_ws.go
-cwd:./lep
+execute#b1:go build -o aip_ws.exe ./server/aip_ws.go
+cwd:./aip
 timeout:180s
 ```
 
 推演：
 - 参数够不够？够。命令、工作目录、超时三样都有。
 - 回执够不够判断？关键问题来了：execute 的回执 data 是命令输出。go build 成功时无输出，失败时输出错误。模型怎么区分成功与失败？
-- 回执 code：execute 返回 20 表示命令执行了，但不代表命令成功。如果 go build 失败，命令退出码非 0，execute 返回什么？这需要看引擎实现。按 LEP 状态码设计，52 是"外部程序执行失败"，但 go build 返回非 0 算不算 52？
+- 回执 code：execute 返回 20 表示命令执行了，但不代表命令成功。如果 go build 失败，命令退出码非 0，execute 返回什么？这需要看引擎实现。按 AIP 状态码设计，52 是"外部程序执行失败"，但 go build 返回非 0 算不算 52？
 - 这是关键缺口。如果 execute 无法区分"命令跑了但退出码非 0"和"命令成功"，那部署流水线就断了。
 - 需要验证：execute 对非 0 退出码的回执是什么。这一点必须实测。
 
@@ -81,8 +81,8 @@ timeout:180s
 
 指令：
 ```
-execute#b2:./lep_ws.exe
-cwd:./lep
+execute#b2:./aip_ws.exe
+cwd:./aip
 async:true
 ```
 

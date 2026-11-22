@@ -1,6 +1,6 @@
-# LEP 场景示例
+# AIP 场景示例
 
-本目录包含 LEP 在各种实际场景中的使用示例。每个文件展示了 AI 生成的 LEP 指令和对应的 LEP 原生返回结果。
+本目录包含 AIP 在各种实际场景中的使用示例。每个文件展示了 AI 生成的 AIP 指令和对应的 AIP 原生返回结果。
 
 ## 场景列表
 
@@ -47,8 +47,8 @@
 
 | 场景文件 | 覆盖内容 |
 |---------|---------|
-| scene-iot-control.md | 物联网设备控制（设备端 LEP 引擎语义设计） |
-| scene-smart-home.md | 智能家居联动（设备端 LEP 引擎语义设计） |
+| scene-iot-control.md | 物联网设备控制（设备端 AIP 引擎语义设计） |
+| scene-smart-home.md | 智能家居联动（设备端 AIP 引擎语义设计） |
 | scene-when-condition.md | 条件触发执行（构建→部署、健康检查→重启） |
 | scene-error-handling.md | 错误码、超时、条件判断、异步执行 |
 
@@ -56,12 +56,12 @@
 
 | 场景文件 | 覆盖内容 |
 |---------|---------|
-| scene-lep-as-script.md | 指令即脚本，脚本即文档：可执行文档范式 |
+| scene-aip-as-script.md | 指令即脚本，脚本即文档：可执行文档范式 |
 | scene-human-ai-draft.md | 人写草稿，AI 补全，共同编辑 |
 | scene-replay-audit.md | 每一次操作都可回放、可追溯、可审计 |
 | scene-offline-field.md | 无网络、无云端、无 API 的离线部署 |
 | scene-device-fleet.md | 不同品牌、不同协议、同一套指令 |
-| scene-teach-protocol.md | 用 LEP 教协议思维：五课教学案例 |
+| scene-teach-protocol.md | 用 AIP 教协议思维：五课教学案例 |
 
 ### AI 与教学
 
@@ -72,9 +72,9 @@
 
 ## 如何使用
 
-1. 打开任意场景文件，查看 AI 生成的 LEP 指令
-2. 指令以 `atp` 代码块标注，返回结果以 LEP 原生格式展示
-3. 将 LEP 指令发送给 LEP 引擎，即可获得相同的执行结果
+1. 打开任意场景文件，查看 AI 生成的 AIP 指令
+2. 指令以 `atp` 代码块标注，返回结果以 AIP 原生格式展示
+3. 将 AIP 指令发送给 AIP 引擎，即可获得相同的执行结果
 
 ## 更多信息
 

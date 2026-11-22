@@ -1,8 +1,8 @@
-# 如何使用 LEP？
+# 如何使用 AIP？
 
 ## 问题
 
-我该如何开始使用 LEP？
+我该如何开始使用 AIP？
 
 ---
 
@@ -10,11 +10,11 @@
 
 ### 一、准备提示词
 
-将 [PROMPT.md](../PROMPT.md) 的内容完整复制到大模型的系统提示（system prompt）中。提示词包含环境说明、输出规约、指令语法、id 与 sentry 规则、状态码说明以及全部指令的参数定义，模型读完后即可稳定生成合规的 LEP 指令。
+将 [PROMPT.md](../PROMPT.md) 的内容完整复制到大模型的系统提示（system prompt）中。提示词包含环境说明、输出规约、指令语法、id 与 sentry 规则、状态码说明以及全部指令的参数定义，模型读完后即可稳定生成合规的 AIP 指令。
 
-### 二、启动 LEP 引擎
+### 二、启动 AIP 引擎
 
-LEP 引擎以 WebSocket 服务形态运行（lep_ws.exe），对外提供指令服务。引擎负责解析、预检、执行，并把结果以 LEP 数据格式回传。
+AIP 引擎以 WebSocket 服务形态运行（aip_ws.exe），对外提供指令服务。引擎负责解析、预检、执行，并把结果以 AIP 数据格式回传。
 
 ### 三、发送指令并读取回执
 
@@ -26,7 +26,7 @@ AI 生成指令 → 发送至引擎 → 引擎执行 → 回执返回 → AI 评
 
 用户：帮我在桌面上创建一个名为 photos 的文件夹。
 
-AI 生成 LEP 指令：
+AI 生成 AIP 指令：
 
 ```
 make#c1:./photos/
@@ -53,7 +53,7 @@ data:./photos/
 ```
 make#c2:./photos/index.txt
 text@t1:
-hello lep
+hello aip
 t1
 ```
 
@@ -100,7 +100,7 @@ fetch#q2?
 ## 相关文档
 
 - [PROMPT.md](../PROMPT.md)：提示词全文
-- [LEP 是什么？](./question-what-is-atp.md)
+- [AIP 是什么？](./question-what-is-atp.md)
 - [为什么不用 JSON？](./question-why-not-json.md)
 - [如何保证安全？](./question-security.md)
 - [如何扩展自定义指令？](./question-extend.md)
