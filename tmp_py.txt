@@ -1,4 +1,0 @@
-﻿gitcode	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-python.git (fetch)
-gitcode	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-python.git (push)
-origin	https://gitee.com/omni-kit/aip-python.git (fetch)
-origin	https://gitee.com/omni-kit/aip-python.git (push)

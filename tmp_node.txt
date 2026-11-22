@@ -1,9 +1,0 @@
-﻿?? switch.js
-atomgit	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-nodejs.git (fetch)
-atomgit	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-nodejs.git (push)
-gitcode	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-nodejs.git (fetch)
-gitcode	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-nodejs.git (push)
-github	https://github.com/omni-sdk/aip-nodejs.git (fetch)
-github	https://github.com/omni-sdk/aip-nodejs.git (push)
-origin	https://gitee.com/omni-kit/aip-nodejs.git (fetch)
-origin	https://gitee.com/omni-kit/aip-nodejs.git (push)
