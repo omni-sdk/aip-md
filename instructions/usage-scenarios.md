@@ -20,15 +20,15 @@ query:module
 依赖：拿到模块名后决定产物名。
 
 ```
-execute#b1:go build -o lep_ws.exe ./server/lep_ws.go
-cwd:./lep
+execute#b1:go build -o aip_ws.exe ./server/aip_ws.go
+cwd:./aip
 timeout:120s
 ```
 
 依赖：b1 回执 code=20 才继续。
 
 ```
-hash#h1:./lep/lep_ws.exe
+hash#h1:./aip/aip_ws.exe
 algo:sha256
 ```
 
@@ -38,7 +38,7 @@ algo:sha256
 notify#n1:发布完成
 channel:webhook
 to:https://example.com/hook
-title:LEP 发布
+title:AIP 发布
 ```
 
 ### 衔接检查
@@ -61,7 +61,7 @@ notify 无法携带 hash 结果作为消息内容。若需"发布完成，摘要
 ### 指令序列
 
 ```
-logq#l1:./logs/lep.log
+logq#l1:./logs/aip.log
 level:error
 limit:20
 ```
@@ -84,7 +84,7 @@ mode:tcp
 
 ```
 process#p1:find
-name:lep_ws
+name:aip_ws
 ```
 
 无依赖，看进程是否活着。

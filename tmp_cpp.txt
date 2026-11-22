@@ -1,0 +1,4 @@
+﻿atomgit	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-cpp.git (fetch)
+atomgit	https://oauth2:BZbxYkm3Ax9y_XGPEyBszMSa@gitcode.com/omni-kit/aip-cpp.git (push)
+origin	https://gitee.com/omni-kit/aip-cpp.git (fetch)
+origin	https://gitee.com/omni-kit/aip-cpp.git (push)

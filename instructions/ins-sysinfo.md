@@ -39,7 +39,7 @@ Si8Kp2
 ## port 模式回执字段
 port:8080
 pid:1234
-name:lep_ws
+name:aip_ws
 state:LISTEN
 
 ## 跨平台

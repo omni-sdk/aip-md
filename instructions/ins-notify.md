@@ -12,7 +12,7 @@ say 只回到模型侧，任务完成后人不知道。备份完成、构建失�
 notify#id:备份完成
 channel:webhook
 to:https://example.com/hook
-title:LEP
+title:AIP
 
 - 主参数：消息内容
 - channel：可选，当前仅 webhook

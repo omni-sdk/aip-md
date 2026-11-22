@@ -6,7 +6,7 @@
 计算文件或目录的摘要，用于校验、去重、发布比对。
 
 ## 痛点场景
-发布前比对 lep_ws.exe、批量去重、完整性校验。现在只能 execute 调 certutil 或 sha256sum，两平台命令与输出格式不同，回执难归一。lep 自身发布就依赖 SHA256。
+发布前比对 aip_ws.exe、批量去重、完整性校验。现在只能 execute 调 certutil 或 sha256sum，两平台命令与输出格式不同，回执难归一。aip 自身发布就依赖 SHA256。
 
 ## 语法与参数
 hash#id:path
@@ -18,7 +18,7 @@ recurse:false
 - recurse：可选，目录是否递归
 
 ## 正例
-hash#h1:./lep_ws.exe
+hash#h1:./aip_ws.exe
 
 hash#h2:./src
 algo:md5
