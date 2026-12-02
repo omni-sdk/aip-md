@@ -26,6 +26,8 @@ AIP 适用于 AI Agent 开发、LLM 工具调用、AI 工作流编排、跨平�
 
 ▶ 模型兼容性: [DeepSeek 14B 级及以上模型配合完整 AIP 说明可稳定生成正确指令并驱动智能家电，详见 MODEL_COMPATIBILITY.md](./MODEL_COMPATIBILITY.md)
 
+▶ 指令调试工具: [AIP Debug 快速识别与校验工具](./tools/AIP-DEBUG.md) —— 浏览器直接打开 `tools/aip-debug.html` 即可使用，截图见 [screenshot/](./screenshot/)
+
 ---
 
 ▶ 场景速览: [文件操作](./scenes/scene-file-crud.md) · [物联网控制](./scenes/scene-iot-control.md) · [系统指令](./scenes/scene-system-command.md) · [远程管理](./scenes/scene-remote-management.md) · [AI 工具调用](./scenes/scene-ai-tool-calling.md) · [代码运行](./scenes/scene-code-run.md) · [数据库](./scenes/scene-database.md) · [Docker](./scenes/scene-docker.md) · [Git](./scenes/scene-git.md) · [网络诊断](./scenes/scene-network.md) · [定时备份](./scenes/scene-cron-backup.md) · [系统监控](./scenes/scene-monitor.md) · [智能家居](./scenes/scene-smart-home.md) · [DevOps](./scenes/scene-devops.md) · [错误处理](./scenes/scene-error-handling.md) · [教学](./scenes/scene-teaching.md) · [更多...](./scenes/)
