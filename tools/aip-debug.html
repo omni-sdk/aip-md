@@ -33,6 +33,12 @@
     --badge-sentry-fg: #975a16;
     --body-fg: #4a5568;
     --hl-sentry: #975a16;
+    --sentry-c0: #975a16;
+    --sentry-c1: #2b6cb0;
+    --sentry-c2: #6b46c1;
+    --sentry-c3: #c05621;
+    --sentry-c4: #2f855a;
+    --sentry-c5: #b83280;
     --hl-param-key: #2f855a;
     --hl-param-val: #c05621;
     --hl-at: #a0aec0;
@@ -71,6 +77,12 @@
     --badge-sentry-fg: #f6e05e;
     --body-fg: #c9d1d9;
     --hl-sentry: #f6e05e;
+    --sentry-c0: #f6e05e;
+    --sentry-c1: #79b8ff;
+    --sentry-c2: #d6bcfa;
+    --sentry-c3: #ffab70;
+    --sentry-c4: #7ee787;
+    --sentry-c5: #f687b3;
     --hl-param-key: #7ee787;
     --hl-param-val: #ffab70;
     --hl-at: #6e7681;
@@ -132,6 +144,45 @@
     cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
   .cmd-card .card-head .card-copy:hover { color: var(--cmd-name); border-color: var(--cmd-name); }
   .cmd-card .card-head .card-copy.copied { color: var(--hl-param-key); border-color: var(--hl-param-key); }
+  .card-copy { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+    padding: 0; border-radius: 5px; border: 1px solid var(--border); background: var(--card-bg);
+    color: var(--count); cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background .15s ease; }
+  .card-copy:hover { color: var(--cmd-name); border-color: var(--cmd-name); }
+  .card-copy.copied { color: var(--hl-param-key); border-color: var(--hl-param-key); }
+  .stage-wrap { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; flex-shrink: 0; }
+  .stage-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--badge-bg);
+    border: 1px solid var(--badge-bg); display: inline-block; transition: background .15s ease, border-color .15s ease; }
+  .cmd-card .card-head .card-run { margin-left: 6px; display: inline-flex; align-items: center;
+    justify-content: center; width: 24px; height: 24px; padding: 0; border-radius: 5px;
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--empty);
+    cursor: not-allowed; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+  .cmd-card .card-head .card-run.ready { color: #2f855a; border-color: #2f855a; cursor: pointer; }
+  .cmd-card .card-head .card-run.ready:hover { background: rgba(47,133,90,.1); }
+  .cmd-card .card-head .card-run.running { color: #c05621; border-color: #c05621; cursor: wait; }
+  .cmd-card .cmd-result { border-top: 1px dashed var(--card-head-border); padding: 8px 12px;
+    font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; color: var(--body-fg);
+    white-space: pre-wrap; word-break: break-all; background: var(--card-head-bg); }
+  .cmd-card .cmd-result.error { color: #c53030; }
+  .cmd-card .cmd-result { position: relative; }
+  .cmd-card .cmd-result-text { white-space: pre-wrap; word-break: break-all; padding-right: 28px; }
+  .cmd-card .cmd-result .result-copy { position: absolute; top: 4px; right: 4px; }
+  .modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none;
+    align-items: center; justify-content: center; z-index: 100; }
+  .modal-mask.show { display: flex; }
+  .modal { background: var(--card-bg); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; width: 420px; max-width: 90vw;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .modal h3 { font-size: 14px; margin-bottom: 12px; }
+  .modal label { display: block; font-size: 12px; color: var(--count); margin-bottom: 6px; }
+  .modal input { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--input-bg); color: var(--input-fg); font-family: Consolas, monospace; font-size: 13px; }
+  .modal .modal-status { font-size: 12px; margin-top: 10px; color: var(--count); }
+  .modal .modal-status.ok { color: #2f855a; }
+  .modal .modal-status.fail { color: #c53030; }
+  .modal .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .modal .modal-actions button { padding: 6px 14px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--btn-fg); font-size: 13px; }
   .cmd-name { font-family: "SFMono-Regular", Consolas, monospace; font-size: 13px;
               font-weight: 700; color: var(--cmd-name); }
   .cmd-hash { color: var(--cmd-hash); font-weight: 400; }
@@ -146,6 +197,12 @@
   .hl-name { color: var(--cmd-name); font-weight: 700; }
   .hl-id { color: var(--cmd-id); font-weight: 700; }
   .hl-sentry { color: var(--hl-sentry); }
+  .hl-sentry.s0 { color: var(--sentry-c0); }
+  .hl-sentry.s1 { color: var(--sentry-c1); }
+  .hl-sentry.s2 { color: var(--sentry-c2); }
+  .hl-sentry.s3 { color: var(--sentry-c3); }
+  .hl-sentry.s4 { color: var(--sentry-c4); }
+  .hl-sentry.s5 { color: var(--sentry-c5); }
   .hl-param-key { color: var(--hl-param-key); }
   .hl-param-val { color: var(--hl-param-val); }
   .hl-at { color: var(--hl-at); }
@@ -160,7 +217,22 @@
     <svg class="svg-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg class="svg-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
   </button>
+  <button id="ws-btn" class="theme-btn" type="button" title="WebSocket 设置" aria-label="WebSocket 设置">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
 </header>
+<div id="ws-modal" class="modal-mask">
+  <div class="modal">
+    <h3>WebSocket 连接设置</h3>
+    <label for="ws-url">服务地址</label>
+    <input id="ws-url" type="text" value="ws://127.0.0.1:9000/ws" spellcheck="false">
+    <div id="ws-status" class="modal-status">未连接</div>
+    <div class="modal-actions">
+      <button id="ws-connect" type="button">连接</button>
+      <button id="ws-save" type="button">保存</button>
+    </div>
+  </div>
+</div>
 <main>
   <section class="pane pane-left">
     <div class="pane-head"><span>输入区</span><span id="stat-input" class="count"></span></div>
@@ -295,7 +367,7 @@ class AipParser {
 }
 class AipHighlighter {
   static esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  static highlightLine(line) {
+  static highlightLine(line, sentryColor) {
     const hashIdx = line.indexOf('#');
     if (hashIdx < 0) return AipHighlighter.esc(line);
     const before = line.slice(0, hashIdx);
@@ -316,7 +388,9 @@ class AipHighlighter {
     } else if (rest.startsWith('@')) {
       const mm = rest.match(/^@([A-Za-z0-9_-]+):([\s\S]*)$/);
       if (mm) {
-        html += '<span class="hl-at">@</span><span class="hl-sentry">' + AipHighlighter.esc(mm[1]) + '</span><span class="hl-at">:</span>';
+        const hasS = sentryColor && sentryColor.has(mm[1]);
+        const sCls = hasS ? 'hl-sentry s' + sentryColor.get(mm[1]) : 'hl-sentry';
+        html += '<span class="hl-at">@</span><span class="' + sCls + '">' + AipHighlighter.esc(mm[1]) + '</span><span class="hl-at">:</span>';
         html += AipHighlighter.inline(mm[2]);
       } else { html += AipHighlighter.esc(rest); }
     } else if (rest.startsWith(':')) {
@@ -334,13 +408,14 @@ class AipHighlighter {
     }
     return '<span class="hl-param-val">' + AipHighlighter.esc(s) + '</span>';
   }
-  static paramLine(line, sentrySet) {
+  static paramLine(line, sentryColor) {
     const t = line.trim();
-    if (sentrySet.has(t)) return '<span class="hl-sentry">' + AipHighlighter.esc(line) + '</span>';
+    const cls = (v) => sentryColor.has(v) ? 'hl-sentry s' + sentryColor.get(v) : 'hl-sentry';
+    if (sentryColor.has(t)) return '<span class="' + cls(t) + '">' + AipHighlighter.esc(line) + '</span>';
     const m = line.match(/^(\s*)([A-Za-z0-9_-]+)(@)([A-Za-z0-9_-]+)(:)([\s\S]*)$/);
     if (m) {
       return m[1] + '<span class="hl-param-key">' + AipHighlighter.esc(m[2]) + '</span><span class="hl-at">@</span>'
-        + '<span class="hl-sentry">' + AipHighlighter.esc(m[4]) + '</span><span class="hl-at">:</span>'
+        + '<span class="' + cls(m[4]) + '">' + AipHighlighter.esc(m[4]) + '</span><span class="hl-at">:</span>'
         + AipHighlighter.inline(m[6]);
     }
     const m2 = line.match(/^(\s*)([A-Za-z0-9_-]+)(:)([\s\S]*)$/);
@@ -352,14 +427,14 @@ class AipHighlighter {
   }
   static command(rec) {
     const lines = rec.lines || [];
-    const sentrySet = new Set();
+    const sentryColor = new Map();
     for (const ln of lines) {
-      const m = ln.match(/@([A-Za-z0-9_-]{6,32}):/);
-      if (m) sentrySet.add(m[1]);
+      const m = ln.match(/@([A-Za-z0-9_-]+):/);
+      if (m && !sentryColor.has(m[1])) sentryColor.set(m[1], sentryColor.size % 6);
     }
     const out = [];
     for (let i = 0; i < lines.length; i++) {
-      out.push(i === 0 ? AipHighlighter.highlightLine(lines[i]) : AipHighlighter.paramLine(lines[i], sentrySet));
+      out.push(i === 0 ? AipHighlighter.highlightLine(lines[i], sentryColor) : AipHighlighter.paramLine(lines[i], sentryColor));
     }
     return out.join('\n');
   }
@@ -430,10 +505,63 @@ class AipRenderer {
         head.appendChild(b);
       }
       head.appendChild(copyBtn);
+      const runBtn = document.createElement('button');
+      runBtn.className = 'card-run';
+      runBtn.type = 'button';
+      runBtn.title = '运行指令（需先连接 WebSocket）';
+      runBtn.setAttribute('aria-label', '运行指令');
+      runBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      runBtn.dataset.cmd = rec.text || '';
+      runBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!runBtn.classList.contains('ready')) return;
+        window.AipWs.run(runBtn, card);
+      });
+      head.appendChild(runBtn);
+      const stageWrap = document.createElement('span');
+      stageWrap.className = 'stage-wrap';
+      stageWrap.dataset.id = '';
+      for (let si = 0; si < 3; si++) {
+        const st = document.createElement('span');
+        st.className = 'stage-dot';
+        st.dataset.stage = String(si);
+        st.title = ['生成', '预检', '执行'][si];
+        if (si === 0) { st.style.background = '#5cb85c'; st.style.borderColor = '#5cb85c'; }
+        stageWrap.appendChild(st);
+      }
+      head.appendChild(stageWrap);
       const body = document.createElement('div');
       body.className = 'cmd-body';
       body.innerHTML = AipHighlighter.command(rec);
-      card.appendChild(head); card.appendChild(body); frag.appendChild(card);
+      card.appendChild(head); card.appendChild(body);
+      const resultBox = document.createElement('div');
+      resultBox.className = 'cmd-result';
+      resultBox.style.display = 'none';
+      const resultText = document.createElement('div');
+      resultText.className = 'cmd-result-text';
+      const resultCopy = document.createElement('button');
+      resultCopy.className = 'card-copy result-copy';
+      resultCopy.type = 'button';
+      resultCopy.title = '复制回执';
+      resultCopy.style.display = 'none';
+      resultCopy.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      resultCopy.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const txt = resultText.textContent || '';
+        const done = () => {
+          resultCopy.classList.add('copied');
+          setTimeout(() => resultCopy.classList.remove('copied'), 1200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+        } else {
+          fallbackCopy(txt, done);
+        }
+      });
+      resultBox.appendChild(resultText);
+      resultBox.appendChild(resultCopy);
+      card.appendChild(resultBox);
+      frag.appendChild(card);
     }
     this.output.innerHTML = '';
     this.output.appendChild(frag);
@@ -448,7 +576,11 @@ class AipDebugApp {
     this.statInput = document.getElementById('stat-input');
     this.renderer = new AipRenderer(this.output, this.statCmd);
     this.timer = null;
-    this.input.addEventListener('input', () => this.schedule());
+    this.input.value = localStorage.getItem('aip-debug-input') || '';
+    this.input.addEventListener('input', () => {
+      localStorage.setItem('aip-debug-input', this.input.value);
+      this.schedule();
+    });
     this.refresh();
   }
   schedule() {
@@ -459,8 +591,151 @@ class AipDebugApp {
     const text = this.input.value;
     this.renderer.render(AipParser.extract(text));
     this.statInput.textContent = text.length + ' 字符 / ' + (text ? text.split(/\r?\n/).length : 0) + ' 行';
+    if (window.AipWs) window.AipWs.syncButtons();
   }
 }
+class AipWs {
+  constructor() {
+    this.ws = null;
+    this.url = localStorage.getItem('aip-debug-ws-url') || 'ws://127.0.0.1:9000/ws';
+    this.pending = new Map();
+    this.btn = document.getElementById('ws-btn');
+    this.modal = document.getElementById('ws-modal');
+    this.input = document.getElementById('ws-url');
+    this.status = document.getElementById('ws-status');
+    this.input.value = this.url;
+    this.btn.addEventListener('click', () => this.modal.classList.add('show'));
+    document.getElementById('ws-save').addEventListener('click', () => {
+      const v = this.input.value.trim();
+      if (!v) return;
+      this.url = v;
+      localStorage.setItem('aip-debug-ws-url', v);
+      this.setStatus('已保存：' + v, 'ok');
+      this.modal.classList.remove('show');
+    });
+    document.getElementById('ws-connect').addEventListener('click', () => {
+      const v = this.input.value.trim();
+      if (!v) return;
+      this.url = v;
+      localStorage.setItem('aip-debug-ws-url', v);
+      this.connect();
+    });
+    this.modal.addEventListener('click', (e) => {
+      if (e.target === this.modal) this.modal.classList.remove('show');
+    });
+    this.connect();
+  }
+  connect() {
+    if (this.ws) { try { this.ws.close(); } catch (e) {} this.ws = null; }
+    this.setStatus('连接中…', '');
+    try {
+      this.ws = new WebSocket(this.url);
+    } catch (e) {
+      this.setStatus('地址无效：' + e.message, 'fail');
+      this.syncButtons();
+      return;
+    }
+    this.ws.addEventListener('open', () => {
+      this.setStatus('已连接：' + this.url, 'ok');
+      this.syncButtons();
+    });
+    this.ws.addEventListener('close', () => {
+      this.setStatus('未连接', 'fail');
+      this.syncButtons();
+    });
+    this.ws.addEventListener('error', () => {
+      this.setStatus('连接失败：' + this.url, 'fail');
+      this.syncButtons();
+    });
+    this.ws.addEventListener('message', (ev) => {
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (!msg) return;
+      if (msg.type === 'status' && msg.id) this.onStatus(msg);
+      if (msg.type === 'exec_result') this.onResult(msg);
+    });
+  }
+  setStatus(text, cls) {
+    this.status.textContent = text;
+    this.status.className = 'modal-status' + (cls ? ' ' + cls : '');
+  }
+  isOpen() { return this.ws && this.ws.readyState === WebSocket.OPEN; }
+  syncButtons() {
+    const ready = this.isOpen();
+    document.querySelectorAll('.card-run').forEach((b) => {
+      b.classList.toggle('ready', ready);
+      b.title = ready ? '运行指令' : '未连接 WebSocket，无法运行';
+    });
+  }
+  run(btn, card) {
+    if (!this.isOpen()) return;
+    const text = btn.dataset.cmd || '';
+    if (!text.trim()) return;
+    const idMatch = text.match(/#([A-Za-z0-9_-]+)/);
+    const id = idMatch ? idMatch[1] : '';
+    btn.classList.add('running');
+    btn.classList.remove('ready');
+    const box = card.querySelector('.cmd-result');
+    if (box) {
+      box.style.display = 'block';
+      box.className = 'cmd-result';
+      const rt = box.querySelector('.cmd-result-text');
+      if (rt) rt.textContent = '等待回执…';
+      const rc = box.querySelector('.result-copy');
+      if (rc) rc.style.display = 'none';
+    }
+    this.pending.set(id, { btn, box });
+    const sw = card.querySelector('.stage-wrap');
+    if (sw) sw.dataset.id = id;
+    this.ws.send(JSON.stringify({ type: 'text', text: text }));
+  }
+  onStatus(msg) {
+    const wrap = document.querySelector('.stage-wrap[data-id="' + msg.id + '"]');
+    if (!wrap) return;
+    const s = String(msg.status || '').toLowerCase();
+    let stage = -1, color = '';
+    if (s.indexOf('inspect') >= 0) {
+      stage = 1;
+      if (s.indexOf('started') >= 0) color = '#f0ad4e';
+      else if (s.indexOf('passed') >= 0) color = '#5cb85c';
+      else if (s.indexOf('failed') >= 0) color = '#d9534f';
+    } else {
+      stage = 2;
+      if (s === 'running') color = '#f0ad4e';
+      else if (s === 'async') color = '#4fa1e0';
+      else if (s === 'success' || s === 'ok') color = '#5cb85c';
+      else if (s === 'fail' || s === 'failed' || s === 'error') color = '#d9534f';
+    }
+    if (stage < 0 || !color) return;
+    const dot = wrap.querySelector('.stage-dot[data-stage="' + stage + '"]');
+    if (dot) { dot.style.background = color; dot.style.borderColor = color; }
+  }
+  onResult(msg) {
+    const text = msg.text || '';
+    console.log('[AipWs] exec_result', JSON.stringify(text), 'pending:', [...this.pending.keys()]);
+    const idMatch2 = text.match(/(?:^|\n)\s*id:([A-Za-z0-9_-]+)/);
+    let id = idMatch2 ? idMatch2[1].trim() : '';
+    let p = this.pending.get(id);
+    if (!p && this.pending.size === 1) {
+      const onlyKey = this.pending.keys().next().value;
+      p = this.pending.get(onlyKey);
+      id = onlyKey;
+    }
+    if (!p) return;
+    this.pending.delete(id);
+    p.btn.classList.remove('running');
+    if (this.isOpen()) p.btn.classList.add('ready');
+    if (p.box) {
+      p.box.style.display = 'block';
+      p.box.className = 'cmd-result' + (/\ncode:(4|5)\d/.test('\n' + text) ? ' error' : '');
+      const rt = p.box.querySelector('.cmd-result-text');
+      if (rt) rt.textContent = text;
+      const rc = p.box.querySelector('.result-copy');
+      if (rc) rc.style.display = 'inline-flex';
+    }
+  }
+}
+window.AipWs = new AipWs();
 new ThemeManager();
 new AipDebugApp();
 </script>
