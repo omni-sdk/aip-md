@@ -244,14 +244,25 @@ This direction aligns with GB/Z 185-2026 (Artificial Intelligence — Agent Inte
 
 ## Token measurements
 
-tiktoken encoding of 10 typical instructions; JSON side is compact format:
+tiktoken encoding; JSON side uses compact format (no spaces, no indentation).
+
+**Single-line instructions** (10 typical commands):
 
 | Encoder | AIP | JSON | Saving |
 |---------|-----|------|--------|
 | cl100k_base | 218 tok | 256 tok | 14.8% |
 | o200k_base | 216 tok | 256 tok | 15.6% |
 
-At scale the saving converges to 11%-15%. For multi-line content AIP repeats the sentry, so a single instruction may exceed JSON; the advantage concentrates in single-line parameters and batched instructions.
+**Multi-line content** (generating a 730-byte Python source file with many quotes and newlines):
+
+| Encoder | AIP | JSON | Saving |
+|---------|-----|------|--------|
+| cl100k_base | 201 tok | 234 tok | 14.1% |
+| o200k_base | 204 tok | 238 tok | 14.3% |
+
+Conclusion: across single-line, batched, and multi-line cases, the measured saving falls in the **11%-15%** range.
+
+Why multi-line also benefits: AIP needs only two sentry lines, while JSON escapes every newline as `\n` and every double quote as `\"`. The longer the body and the more quotes and newlines it contains, the more the escaping cost exceeds the fixed sentry overhead. Only for very short multi-line content (two or three lines with almost no quotes) can the sentry overhead approach or slightly exceed the escaping cost.
 
 ---
 
