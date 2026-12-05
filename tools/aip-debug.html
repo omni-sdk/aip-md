@@ -225,7 +225,7 @@
   <div class="modal">
     <h3>WebSocket 连接设置</h3>
     <label for="ws-url">服务地址</label>
-    <input id="ws-url" type="text" value="ws://127.0.0.1:9000/ws" spellcheck="false">
+    <input id="ws-url" type="text" value="ws://127.0.0.1:1916/ws" spellcheck="false">
     <div id="ws-status" class="modal-status">未连接</div>
     <div class="modal-actions">
       <button id="ws-connect" type="button">连接</button>
@@ -597,7 +597,7 @@ class AipDebugApp {
 class AipWs {
   constructor() {
     this.ws = null;
-    this.url = localStorage.getItem('aip-debug-ws-url') || 'ws://127.0.0.1:9000/ws';
+    this.url = localStorage.getItem('aip-debug-ws-url') || 'ws://127.0.0.1:1916/ws';
     this.pending = new Map();
     this.btn = document.getElementById('ws-btn');
     this.modal = document.getElementById('ws-modal');
