@@ -68,6 +68,24 @@ Compared with Function Calling, AIP is not another calling framework. It reduces
 
 ---
 
+## Project introduction
+
+AIP is built around plain text with zero escaping, id-based transaction tracing, and sentry boundary isolation. Instructions can coexist with natural language, but each instruction header must occupy its own line and be complete. It suits AI agent development, LLM tool calling, AI workflow orchestration, small and precise cross-platform automation, IoT devices, remote server operations, and teaching. It can also serve scenarios with security and auditability requirements, provided sandbox/container isolation, command allowlists, and audit logs are in place; isolation is handled by the deployment environment and engine policy, while the protocol itself guarantees instruction format and receipt controllability. Compared with compact JSON, measured token savings across single-line, batched, and multi-line cases all fall in the 11%-15% range, and multi-line content needs no escaping and parses more robustly.
+
+---
+
+## Repository description and topics
+
+Suggested About/Description:
+
+> A plain-text operation instruction protocol for LLMs (Agent Interaction Protocol): zero escaping, id-based tracing, sentry boundaries; forward the LLM output as-is and it executes. Suited to agent tool calling, automation ops, and IoT control.
+
+Suggested topics:
+
+`llm` `agent` `protocol` `tool-calling` `plain-text` `function-calling` `automation` `iot` `golang`
+
+---
+
 ## When to use / when not to
 
 | Good fit | Poor fit |
