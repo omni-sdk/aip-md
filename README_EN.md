@@ -2,6 +2,15 @@
 
 **Let the LLM generate plain text only; leave parsing, validation, execution, and receipts to the engine.**
 
+> **Summary**
+> AIP (Agent Interaction Protocol) is a plain-text operation instruction protocol for LLMs.
+> The model generates `command#id:param` text; the engine parses, executes, and returns a fixed-structure receipt.
+> Use cases: AI agent tool calling, local automation, remote operations, IoT control.
+> Positioning: a middleware layer between the LLM and the OS/device, replacing JSON structured calls that require strict escaping.
+> Integration: any text channel (WebSocket/HTTP); the LLM output is forwarded as-is, no tool registration needed.
+> Implementations: Go engine + Node.js/Python/C++/Java. License: MIT.
+> Keywords: LLM tool calling, plain-text protocol, no escaping, sentry boundary, id transaction.
+
 > ⚠️ **Security Notice**
 > The AIP engine can read and write files, execute system commands, and access remote hosts. Its privileges equal those of the account running it.
 > Deploy it under a restricted account, sandbox, or container as isolation.

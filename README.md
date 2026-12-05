@@ -2,6 +2,15 @@
 
 **让 LLM 只生成纯文本，把解析、校验、执行、回执交给引擎。**
 
+> **摘要**
+> AIP (Agent Interaction Protocol) 是一套面向 LLM 的纯文本操作指令协议。
+> 模型生成 `command#id:参数` 文本，引擎解析执行并返回固定结构回执。
+> 适用于 AI Agent 工具调用、本地自动化、远程运维、IoT 控制。
+> 定位：LLM 与操作系统/设备之间的中间层，替代需严格转义的 JSON 结构化调用。
+> 接入：任意文本通道（WebSocket/HTTP），LLM 输出整段透传，无需注册工具。
+> 语言：Go 引擎 + Node.js/Python/C++/Java 实现。许可证 MIT。
+> 关键词：LLM tool calling, plain-text protocol, no escaping, sentry boundary, id transaction。
+
 > ⚠️ **安全前置声明**
 > AIP 引擎具备文件读写、系统命令执行、远程访问能力，权限等同于运行它的账号。
 > 推荐部署在受限账号、沙盒或容器环境中作为隔离防护。
