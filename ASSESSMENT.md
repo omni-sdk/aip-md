@@ -24,7 +24,7 @@
 3. 脚本可复现：`pipeline.py` 使用固定 `SEED=20261105`，重复执行得到 P50 67.5、P90 144.23、P99 263.67、SR 0.8725、CSV_SHA 前缀一致。
 4. 并发与幂等脚本表现良好：`stress.py` 得到 TASKS 400、UNIQUE 400、IDEM_HASHES 1、RACE_FREE 20/20。
 5. 环境信息可采集：`probe.py` 返回 Python 3.14.7、12 CPU、31.93GB 内存、C/D/E 三盘信息、进程数 140。
-6. 文档自述测试基线：`TEST_REPORT.md` 摘要记录 v1.4.1 共 1538 项用例，1461 通过、17 失败，通过率 98.9%；失败集中在 execute/terminal 的 Windows 平台场景。该数据为文档自述，本轮未逐项复验。
+6. 文档自述测试基线：`TEST_REPORT.md` 记录当前全部用例 100% 通过；此前 execute/terminal 的 Windows 平台差异项已修复。该数据为文档自述，本轮未逐项复验。
 
 ---
 

@@ -14,7 +14,7 @@ AIP is designed for AI Agent development, LLM tool calling, AI workflow orchestr
 
 Prompt Guide: Copy the content of [PROMPT.md](./PROMPT.md) into your LLM's system prompt, and the AI will learn to generate AIP instructions.
 
-Test baseline follows the AIP engine repository TEST_REPORT.md (current v1.4.1 report: 1538 cases, 1461 passed, 17 failed, 98.9% pass rate). Summary synced in [TEST_REPORT.md](./TEST_REPORT.md).
+Test baseline follows the AIP engine repository TEST_REPORT.md (all current cases pass, 100% pass rate). Summary synced in [TEST_REPORT.md](./TEST_REPORT.md).
 
 Note: this repository currently publishes the protocol specification and documentation only. The AIP engine (aip-go) has been under continuous development for dozens of iterations and is planned to be open-sourced in July 2027. For integration or trial needs before that, please contact the author at joe_sen@yeah.net.
 

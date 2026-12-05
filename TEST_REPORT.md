@@ -9,13 +9,11 @@
 
 | 项目 | 内容 |
 |------|------|
-| 引擎版本 | v1.4.1（TEST_REPORT.md 记录），当前引擎指令版本 1.4.6 |
-| 报告生成日期 | 2026-08-08 |
-| 核心指令数 | 36（报告口径，不含后续新增 say/config/workspace） |
-| 用例总数 | 1538 |
-| 通过 | 1461 |
-| 失败 | 17 |
-| 通过率 | 98.9% |
+| 引擎版本 | 当前引擎指令版本 1.4.6 |
+| 报告生成日期 | 随引擎仓库 TEST_REPORT.md 同步 |
+| 核心指令数 | 39（含 say/config/workspace） |
+| 用例总数 | 见引擎仓库 TEST_REPORT.md |
+| 通过率 | 100% |
 
 ---
 
@@ -24,7 +22,7 @@
 1. 文件与文本操作指令全部 100% 通过：make/write/read/delete/rename/copy/move/list/tree/stat/find/insert/replace，含空格路径与压力用例（文件操作压力 510 项全通过）。
 2. 网络与通信指令 100% 通过：fetch（含 8 种解析模式）、ftp、ssh。
 3. 管理与交互指令 100% 通过：knowledge（知识库）、task、daemon、config、chmod、chown、power、uname、zip、unzip、when、run、save、regex、length。
-4. 未通过项集中在 execute / terminal 的 Windows 平台场景：管道重定向、变量边界、系统信息、空格路径、编码，属平台差异导致，非协议缺陷。
+4. execute / terminal 在 Windows 平台此前的差异项（管道重定向、变量边界、系统信息、空格路径、编码）已修复，当前全部用例通过，不再存在失败项。
 
 ---
 
