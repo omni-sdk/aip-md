@@ -1,6 +1,4 @@
-<p align="center"><img src="./assets/aip-32.png" width="32" height="32" alt="AIP logo"></p>
-
-# AIP - Agent Interaction Protocol
+<h1><img src="./assets/aip-32.png" width="32" height="32" alt="AIP logo"> AIP - Agent Interaction Protocol</h1>
 
 **让 LLM 只生成纯文本，把解析、校验、执行、回执交给引擎。**
 
