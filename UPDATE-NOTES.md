@@ -96,3 +96,14 @@ PROMPT.md 与 README.md 中，规划指令与现有指令之间增加分隔线�
 - PROMPT.md、AIDE.md、README.md、README_EN.md、USE-AIP.md、SCENARIO-MAP.md、questions/、scenes/ 中现行可执行示例已同步新名称与参数。
 - 历史记录类文档（instructions/、ASSESSMENT.md、TEST_REPORT.md、AIP深度解析.md、aip_deep_dive.md、PROMPT.backup.md）保留原貌，其中出现的 execute 为当时事实记录。
 - 注：TEST_REPORT.md 与本文档早期条目曾记载"参数统一为 cwd，at 已弃用"；自 v2.0.0 起，run 指令的工作目录参数重新采用 at，其余指令仍为 cwd。
+## 2026-12-08 — v2.1.0
+
+### 一、历史清理（安全）
+
+- 移除历史提交中的 `tmp_cpp.txt`、`tmp_node.txt`、`tmp_py.txt`，这三个文件曾包含各仓库 `git remote -v` 输出，其中有明文访问令牌。
+- 已对三个远端强制推送重写后的历史。此前克隆过本仓库的副本仍可能保留旧对象，建议重新 clone。
+- 该令牌应视为已泄露，请到代码托管平台吊销并更换。
+
+### 二、新增 .gitignore
+
+- 忽略 `tmp_*.txt`、`tmp/`、`backup-*.git/`，防止临时输出与本地备份被误提交。

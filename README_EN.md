@@ -297,7 +297,7 @@ Why multi-line also benefits: AIP needs only two sentry lines, while JSON escape
 
 | Item | Content |
 |------|---------|
-| Protocol version | 2.0.0 (matches the `version` command) |
+| Protocol version | 2.1.0 (matches the `version` command) |
 | Version query | `version#v1:` returns the current engine version |
 | Syntax stability | Header format, id/sentry rules, and status codes are core; semver applies, breaking changes require a major bump |
 | Compatibility | New commands and status codes are forward compatible; deprecated commands are kept for one minor cycle, returning 41 and noted in CHANGELOG |
