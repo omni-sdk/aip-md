@@ -30,7 +30,7 @@ AIP 是纯文本协议。写文件、传多行内容、带特殊符号，都不�
 
 ```
 make#c1:./project/
-execute#t1:echo hello
+run#t1:echo hello
 read#r1:./project/README.md
 ```
 
@@ -72,9 +72,9 @@ read#r1:./demo/hello.txt
 ### 第三步：执行系统命令
 
 ```
-execute#t2:echo hello
-execute#t3:go build -o app
-cwd:./demo
+run#t2:echo hello
+run#t3:go build -o app
+at:./demo
 ```
 
 ### 第四步：条件与批处理
@@ -131,12 +131,12 @@ sentry                               ← 多行参数结束
 | stat | 查看文件元信息 |
 | find / search | 递归查找 / 关键字检索 |
 | replace / insert | 替换 / 插入内容 |
-| execute / terminal | 执行系统命令 |
+| run / terminal | 执行系统命令 |
 | zip / unzip | 压缩 / 解压 |
 | fetch | 访问网络、下载文件 |
 | ssh / ftp | 远程管理 |
 | when | 条件触发 |
-| run | 运行 AIP 指令文件 |
+| start | 运行 AIP 指令文件 |
 | knowledge | 知识库 |
 | say | 向用户展示消息 |
 
@@ -149,8 +149,8 @@ sentry                               ← 多行参数结束
 以 `echo hi` 为例：
 
 ```
-AIP:  execute#t1:echo hi
-JSON: {"tool":"execute","id":"t1","parameters":{"command":"echo hi"}}
+AIP:  run#t1:echo hi
+JSON: {"tool":"run","id":"t1","parameters":{"command":"echo hi"}}
 ```
 
 AIP 24 字符，JSON 96 字符；AIP 无需转义、无嵌套括号，边界由 id + sentry 双重保障。对中小模型尤其友好：生成纯文本的准确率远高于生成严格 JSON。

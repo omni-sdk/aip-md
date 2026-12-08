@@ -11,13 +11,13 @@
 
 ```atp
 make#c1:./build/
-execute#e1:go build
+run#e1:go build
 ```
 
 AI 读完，立刻发现三个问题：
 
-1. `execute#e1:go build` 缺少 `-o` 输出参数，构建产物不会命名
-2. 缺少 `cwd:./build` 工作目录，会在错误位置执行
+1. `run#e1:go build` 缺少 `-o` 输出参数，构建产物不会命名
+2. 缺少 `at:./build` 工作目录，会在错误位置执行
 3. 缺少超时和编码，长时间构建可能卡死
 
 AI 补全后的完整版本：
@@ -25,8 +25,8 @@ AI 补全后的完整版本：
 ```atp
 make#c1:./build/
 
-execute#e1:go build -o app.exe ./cmd/main.go
-cwd:./build
+run#e1:go build -o app.exe ./cmd/main.go
+at:./build
 timeout:120s
 encoding:utf8
 ```
@@ -38,7 +38,7 @@ encoding:utf8
 工程师写下：
 
 ```atp
-execute#e1:systemctl restart nginx
+run#e1:systemctl restart nginx
 ```
 
 AI 读完补全：

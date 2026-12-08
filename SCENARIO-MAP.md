@@ -7,7 +7,7 @@
 
 ## 分层说明
 
-- L1 核心原语：struct、hash、wait、sysinfo、netcheck、logq、process、clock、diff、zip、execute、read、write 等（13 条新指令 + 现有 35 条）
+- L1 核心原语：struct、hash、wait、sysinfo、netcheck、logq、process、clock、diff、zip、run、read、write 等（13 条新指令 + 现有 35 条）
 - L2 设备命名空间：light、ac、car、phone 等，见 NAMESPACE-SPEC.md，未实现
 - L3 场景配方：本文件，由 L1 与 L2 组合而成
 
@@ -48,18 +48,18 @@
 
 | 场景 | 层 | 用到的指令 |
 |------|----|-----------|
-| 文档批量转换 | L1 | execute（调转换工具）、find |
-| 项目构建部署 | L1 | execute、hash、netcheck、notify |
+| 文档批量转换 | L1 | run（调转换工具）、find |
+| 项目构建部署 | L1 | run、hash、netcheck、notify |
 | 配置管理 | L1 | struct、template、diff |
 | 日志排查 | L1 | logq、sysinfo、netcheck、process |
 | 会议纪要归档 | L1 | make、write、zip、hash |
-| 邮件批量整理 | L1 | execute、fetch |
+| 邮件批量整理 | L1 | run、fetch |
 
 ## 五、娱乐
 
 | 场景 | 层 | 用到的指令 |
 |------|----|-----------|
-| 影音媒体整理 | L1 | find、zip、execute（ffmpeg） |
+| 影音媒体整理 | L1 | find、zip、run（ffmpeg） |
 | 电视投屏控制 | L2 | tv:PLAY、tv:INPUT |
 | 游戏存档备份 | L1 | find、zip、hash |
 | 照片去重归档 | L1 | hash、find、zip |
@@ -123,12 +123,12 @@
 |------|----|-----------|
 | 电脑磁盘清理 | L1 | sysinfo:disk、find、delete |
 | 电脑启动项检查 | L1 | process:list、logq |
-| 电脑病毒扫描 | L1 | execute、logq、notify |
+| 电脑病毒扫描 | L1 | run、logq、notify |
 | 电脑备份 | L1 | zip、hash、clock |
 | 电脑配置核对 | L1 | struct、diff、hash |
 | 手机备份 | L2+L1 | phone:BACKUP、zip、hash |
 | 手机定位查找 | L2 | phone:LOCATE |
-| 手机应用数据清理 | L2+L1 | phone:、execute（adb） |
+| 手机应用数据清理 | L2+L1 | phone:、run（adb） |
 | 手机照片导出 | L2+L1 | phone:、find、zip、hash |
 | 手机电量与存储 | L2 | phone:STATUS |
 

@@ -60,8 +60,8 @@ t1
 执行系统命令：
 
 ```
-execute#t2:go build -o app
-cwd:./demo
+run#t2:go build -o app
+at:./demo
 timeout:60s
 ```
 

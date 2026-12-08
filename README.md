@@ -26,13 +26,13 @@
 LLM 输出这一行：
 
 ```
-execute#t1:echo hello
+run#t1:echo hello
 ```
 
 引擎回执：
 
 ```
-cmd:execute
+cmd:run
 id:t1
 code:20
 text:success
@@ -114,7 +114,7 @@ AIP 以纯文本零转义、id 事务溯源、哨兵边界隔离为核心设计�
 | 输出可控 | max_limit 总长度管控，超限标记 truncated 并给出 read/total |
 | 删除可回滚 | trash_limit > 0 时移入 .trash 回收站，保留最近 N 个 |
 | 链路可探活 | 心跳包标识连接存活 |
-| 执行可审计 | execute/terminal 独立日志，按数量上限自动清理 |
+| 执行可审计 | run/terminal 独立日志，按数量上限自动清理 |
 
 这些不是宣传语，是引擎已实现的行为，测试覆盖见 [TEST_REPORT.md](./TEST_REPORT.md)。
 
@@ -230,10 +230,10 @@ command#id?                          ← 查用法，不执行
 |------|------|
 | 文件 | make、write、read、append、delete、copy、move、rename、list、tree、stat、find、replace、insert |
 | 压缩 | zip、unzip |
-| 执行 | execute、terminal、daemon、power、uname、chmod、chown |
+| 执行 | run、terminal、daemon、power、uname、chmod、chown |
 | 网络 | fetch、ftp、ssh |
 | 数据 | knowledge、task、config、workspace |
-| 组合 | when、run、pipe、regex、length |
+| 组合 | when、start、pipe、regex、length |
 | 交互 | say、help、version |
 
 任一指令可用 `command#id?` 查询用法，例如 `make#q1?`。
@@ -246,7 +246,7 @@ command#id?                          ← 查用法，不执行
 
 | 领域 | 最小示例 |
 |------|----------|
-| AI Agent 工具调用 | `execute#t1:python analyze.py` + `read#r1:./out.json` |
+| AI Agent 工具调用 | `run#t1:python analyze.py` + `read#r1:./out.json` |
 | 本地自动化 | `make#c1:./backup/` + `copy#c2:./data/\nto:./backup/` |
 | 远程运维 | `ssh#s1:\nhost:10.0.0.5\nuser:ops\npass:***` 后 `cmd:systemctl restart nginx` |
 | IoT / 设备控制 | `light#t1:ON`（设备端实现命名空间） |
@@ -296,7 +296,7 @@ tiktoken 编码，JSON 侧为紧凑格式（无空格、无缩进）。
 
 | 项目 | 内容 |
 |------|------|
-| 协议版本 | 1.7.0（与引擎 `version` 指令返回一致） |
+| 协议版本 | 2.0.0（与引擎 `version` 指令返回一致） |
 | 版本查询 | `version#v1:` 返回当前引擎版本 |
 | 语法稳定性 | 指令头格式、id/sentry 规则、状态码体系为协议核心，遵循语义化版本，破坏性变更须升主版本 |
 | 兼容策略 | 新增指令与新增状态码属向前兼容；旧指令弃用保留一个次版本周期，期间返回 41 并在 CHANGELOG 标注 |

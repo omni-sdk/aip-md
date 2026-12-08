@@ -433,10 +433,10 @@ to:./restored/
 
 ----
 
-## execute — 执行命令
+## run — 执行命令
 
 主参数:待执行命令（可多行）
-cwd:可选，执行目录，基于 workspace 解析，默认 ./
+at:可选，执行目录，基于 workspace 解析，默认 ./
 timeout:可选，超时，默认30s，支持 5ms/10s/1m/1h
 encoding:可选，输出编码，默认 utf-8
 async:可选，true 异步执行，默认 false
@@ -445,13 +445,13 @@ async:可选，true 异步执行，默认 false
 
 示例：
 
-execute#e1:echo hello
+run#e1:echo hello
 
-execute#e2:go build -o app
-cwd:./demo
+run#e2:go build -o app
+at:./demo
 
-execute#e3:go run server.go
-cwd:./demo
+run#e3:go run server.go
+at:./demo
 async:true
 
 ----

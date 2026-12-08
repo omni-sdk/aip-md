@@ -26,13 +26,13 @@
 The LLM outputs this line:
 
 ```
-execute#t1:echo hello
+run#t1:echo hello
 ```
 
 The engine replies:
 
 ```
-cmd:execute
+cmd:run
 id:t1
 code:20
 text:success
@@ -114,7 +114,7 @@ Lightweight does not mean unreliable. AIP builds production needs into the proto
 | Output control | `max_limit` caps total output; truncation is flagged with read/total |
 | Reversible deletion | With `trash_limit > 0`, deletions move to the `.trash` recycle bin |
 | Liveness detection | Heartbeat packets indicate connection health |
-| Auditable execution | Dedicated execute/terminal logs, auto-trimmed by count limit |
+| Auditable execution | Dedicated run/terminal logs, auto-trimmed by count limit |
 
 These are implemented behaviors, not slogans. Coverage is in [TEST_REPORT.md](./TEST_REPORT.md).
 
@@ -230,10 +230,10 @@ command#id?                          ← query usage, no execution
 |----------|----------|
 | Files | make, write, read, append, delete, copy, move, rename, list, tree, stat, find, replace, insert |
 | Archive | zip, unzip |
-| Execution | execute, terminal, daemon, power, uname, chmod, chown |
+| Execution | run, terminal, daemon, power, uname, chmod, chown |
 | Network | fetch, ftp, ssh |
 | Data | knowledge, task, config, workspace |
-| Composition | when, run, pipe, regex, length |
+| Composition | when, start, pipe, regex, length |
 | Interaction | say, help, version |
 
 Any command supports `command#id?` to query usage, e.g. `make#q1?`.
@@ -246,7 +246,7 @@ Any command supports `command#id?` to query usage, e.g. `make#q1?`.
 
 | Domain | Minimal example |
 |--------|-----------------|
-| AI agent tool calling | `execute#t1:python analyze.py` + `read#r1:./out.json` |
+| AI agent tool calling | `run#t1:python analyze.py` + `read#r1:./out.json` |
 | Local automation | `make#c1:./backup/` + `copy#c2:./data/\nto:./backup/` |
 | Remote ops | `ssh#s1:\nhost:10.0.0.5\nuser:ops\npass:***` then `cmd:systemctl restart nginx` |
 | IoT / device control | `light#t1:ON` (device-side namespace) |
@@ -297,7 +297,7 @@ Why multi-line also benefits: AIP needs only two sentry lines, while JSON escape
 
 | Item | Content |
 |------|---------|
-| Protocol version | 1.7.0 (matches the `version` command) |
+| Protocol version | 2.0.0 (matches the `version` command) |
 | Version query | `version#v1:` returns the current engine version |
 | Syntax stability | Header format, id/sentry rules, and status codes are core; semver applies, breaking changes require a major bump |
 | Compatibility | New commands and status codes are forward compatible; deprecated commands are kept for one minor cycle, returning 41 and noted in CHANGELOG |

@@ -16,8 +16,8 @@
 ## 本地采样
 
 ```atp
-execute#sample1:sensorctl read --channel temp --format json
-cwd:./tools
+run#sample1:sensorctl read --channel temp --format json
+at:./tools
 timeout:5s
 ```
 
@@ -53,11 +53,11 @@ data:./logs/sensor_20260914.log
 ## 本地阈值判断与告警
 
 ```atp
-when#w1:execute#sample2:sensorctl read --channel temp
-cwd:./tools
+when#w1:run#sample2:sensorctl read --channel temp
+at:./tools
 if:[sample2.data]~=38
 then@t1:
-execute#alarm1:beep -f 880 -l 500
+run#alarm1:beep -f 880 -l 500
 t1
 ```
 

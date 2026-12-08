@@ -133,7 +133,7 @@ data:
 学生写了一条执行指令：
 
 ```atp
-execute#e1:go build
+run#e1:go build
 ```
 
 ```text
@@ -163,7 +163,7 @@ d1
 
 学生理解了：**引擎不只是执行，还负责把错误上下文完整保留下来**，供 AI 或人自主诊断。
 
-正确做法：先 `make` 出 `go.mod`，再 `execute#e2:go build`。
+正确做法：先 `make` 出 `go.mod`，再 `run#e2:go build`。
 
 ---
 

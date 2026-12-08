@@ -538,38 +538,38 @@ unzip#rt8s5a:./project_backup.zip
 to:./restored/
 
 ## 执行指令
-execute
+run
 ### 参数说明
-cwd:可选，命令执行目录，默认`./`
+at:可选，命令执行目录，默认`./`
 timeout:可选，执行超时，默认30s
 encoding:可选，输出编码，默认utf-8
 async:可选，true开启异步执行
 
 ### 格式说明
-execute#id:command
-[cwd:work_dir]
+run#id:command
+[at:work_dir]
 [timeout:duration]
 [encoding:code_page]
 [async:true]
-execute#id@sentry:
+run#id@sentry:
 cmd1
 cmd2
 sentry
 
 ### 示例
-execute#rt8s5a:echo hello
-execute#rt8s5a:go build -o app
-cwd:./demo
+run#rt8s5a:echo hello
+run#rt8s5a:go build -o app
+at:./demo
 
-> 平台差异：Linux基于PTY伪终端，自动加载.bashrc/.profile；Windows基于临时BAT脚本，仅系统默认环境变量。不支持cd切换目录，必须通过cwd指定。
+> 平台差异：Linux基于PTY伪终端，自动加载.bashrc/.profile；Windows基于临时BAT脚本，仅系统默认环境变量。不支持cd切换目录，必须通过at指定。
 
-## 终端执行指令（execute兜底）
+## 终端执行指令（run兜底）
 terminal
 ### 参数说明
-同execute
+同run
 ### 格式说明
 terminal#id:command
-[cwd:work_dir]
+[at:work_dir]
 [timeout:duration]
 [encoding:code_page]
 [async:true]
@@ -1057,14 +1057,14 @@ name:可选，任务名，用于cancel
 ### 格式说明
 schedule#id:every
 every:1h
-cmd:execute#x1:./backup.sh
+cmd:run#x1:./backup.sh
 [name:backup]
 schedule#id:cancel
 name:backup
 ### 示例
 schedule#sc1:every
 every:1h
-cmd:execute#x1:./backup.sh
+cmd:run#x1:./backup.sh
 name:backup
 
 ## 模板渲染

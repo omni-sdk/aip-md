@@ -78,3 +78,21 @@ README.md 与 PROMPT.md 的显眼位置已加入三条能力边界摘要，让�
 PROMPT.md 与 README.md 中，规划指令与现有指令之间增加分隔线与显式声明，标明"设计阶段，引擎未注册，输出后返回 41"，避免新旧混淆。
 
 涉及文件：PROMPT.md、README.md。
+## 2026-12-08 — v2.0.0
+
+### 一、指令改名（破坏性变更）
+
+- `execute` 指令更名为 `run`。
+- 原 `run` 指令更名为 `start`。
+- 旧写法 `execute#id:...` 与旧 `run#id:...`（运行指令文件语义）不再可用，需按新名称改写。
+
+### 二、参数改名（破坏性变更）
+
+- `run`（原 execute）的工作目录参数由 `cwd` 更名为 `at`。
+- `terminal`、`daemon`、`search`、`ftp` 的 `cwd` 参数保持不变。
+
+### 三、文档同步
+
+- PROMPT.md、AIDE.md、README.md、README_EN.md、USE-AIP.md、SCENARIO-MAP.md、questions/、scenes/ 中现行可执行示例已同步新名称与参数。
+- 历史记录类文档（instructions/、ASSESSMENT.md、TEST_REPORT.md、AIP深度解析.md、aip_deep_dive.md、PROMPT.backup.md）保留原貌，其中出现的 execute 为当时事实记录。
+- 注：TEST_REPORT.md 与本文档早期条目曾记载"参数统一为 cwd，at 已弃用"；自 v2.0.0 起，run 指令的工作目录参数重新采用 at，其余指令仍为 cwd。
